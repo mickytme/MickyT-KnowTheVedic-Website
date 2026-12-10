@@ -35,24 +35,58 @@ const components = {
   h1: (props: React.ComponentProps<"h1">) => (
     <h1 {...props} />
   ),
+
   h2: (props: React.ComponentProps<"h2">) => (
     <h2 {...props} />
   ),
+
   h3: (props: React.ComponentProps<"h3">) => (
     <h3 {...props} />
   ),
+
   p: (props: React.ComponentProps<"p">) => (
     <p {...props} />
   ),
+
   blockquote: (props: React.ComponentProps<"blockquote">) => (
     <blockquote {...props} />
   ),
+
   ul: (props: React.ComponentProps<"ul">) => (
     <ul {...props} />
   ),
+
   ol: (props: React.ComponentProps<"ol">) => (
     <ol {...props} />
   ),
+
+  // MARKDOWN IMAGE RENDERER
+  img: ({
+    src,
+    alt,
+  }: React.ComponentProps<"img">) => {
+    if (typeof src !== "string" || !src.trim()) {
+      return null;
+    }
+
+    return (
+      <figure className="article-figure">
+        <img
+          src={src}
+          alt={alt || ""}
+          loading="lazy"
+          decoding="async"
+          className="article-image"
+        />
+
+        {alt && (
+          <figcaption className="article-image-caption">
+            {alt}
+          </figcaption>
+        )}
+      </figure>
+    );
+  },
 };
 
 export default async function ArticlePage({

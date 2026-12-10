@@ -33,6 +33,7 @@ export type Article = {
   references: string[];
   sourceType: string;
   content: string;
+  image?: string;
 };
 
 // ==========================================
@@ -234,6 +235,14 @@ export function getArticles(
         ? data.readingTime
         : "5 min";
 
+    // Normalize image path
+    const image =
+      typeof data.image === "string" &&
+      data.image.trim()
+        ? data.image.trim()
+        : undefined;
+
+    // Normalize tags
     const tags = Array.isArray(data.tags)
       ? data.tags.filter(
           (tag: unknown): tag is string =>
@@ -241,6 +250,7 @@ export function getArticles(
         )
       : [];
 
+    // Normalize references
     const references = Array.isArray(
       data.references
     )
@@ -255,6 +265,7 @@ export function getArticles(
         ? data.sourceType
         : "Research and editorial";
 
+    // Return complete article data
     return {
       slug: file.replace(/\.mdx$/, ""),
       category: categorySlug,
@@ -266,6 +277,7 @@ export function getArticles(
       tags,
       references,
       sourceType,
+      image,
       content,
     };
   });
