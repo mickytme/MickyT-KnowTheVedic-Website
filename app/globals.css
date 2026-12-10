@@ -1,26 +1,119 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #24190f;
+  --brown: #493020;
+  --gold: #a47b3c;
+  --gold-light: #c6a568;
+  --parchment: #e8d8b5;
+  --ivory: #f6efdf;
+  --muted: #82715c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: white;
+}
+
+.site-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.ancient-pattern {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(198,165,104,.09) 31%, transparent 32%),
+    radial-gradient(circle at 50% 50%, transparent 0 48%, rgba(198,165,104,.06) 49%, transparent 50%);
+  background-size: 110px 110px;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+.knowledge-card {
+  background: #fffaf0;
+  border: 1px solid #dfcfad;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(49, 33, 18, .12);
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: .35em;
+}
+
+.vedic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  background: var(--gold);
+  color: #fffaf0;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.vedic-button:hover {
+  background: var(--brown);
+}
+
+.vedic-outline {
+  display: inline-flex;
+  padding: 12px 24px;
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.vedic-outline:hover {
+  background: var(--gold);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: min(100% - 32px, 1180px);
+  }
 }
