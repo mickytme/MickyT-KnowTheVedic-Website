@@ -58,20 +58,13 @@ export default function LibraryPage() {
                 href={`/library/${category.slug}`}
                 className="knowledge-card p-8 no-underline text-[#24190f]"
               >
-                <div className="flex justify-between">
-                  <span className="text-xs text-[#a47b3c] tracking-widest">
-                    COLLECTION {category.number}
-                  </span>
-                  <span className="text-[#a47b3c]">✧</span>
-                </div>
-
-                <p className="text-[#a47b3c] mt-9">
-                  {category.sanskrit}
-                </p>
-
-                <h3 className="text-3xl mt-2">
+                <h3 className="text-3xl">
                   {category.title}
                 </h3>
+
+                <p className="text-[#a47b3c] mt-1">
+                  {category.sanskrit}
+                </p>
 
                 <div className="gold-line w-16 my-5" />
 

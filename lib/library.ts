@@ -9,6 +9,10 @@ const CONTENT_DIR = path.join(
   "library"
 );
 
+// ==========================================
+// TYPES
+// ==========================================
+
 export type Category = {
   slug: string;
   number: string;
@@ -31,130 +35,250 @@ export type Article = {
   content: string;
 };
 
+// ==========================================
+// CATEGORIES
+// ==========================================
+
 export const categories: Category[] = [
   {
     slug: "vedic-samhitas",
     number: "01",
     title: "Vedic Samhitas",
     sanskrit: "वेद संहिता",
-    description: "Explore the four Vedas, their hymns, structure, traditions and teachings.",
+    description:
+      "Explore the four Vedas, their hymns, structure, traditions and teachings.",
   },
   {
     slug: "brahmanas",
     number: "02",
     title: "Brahmanas",
     sanskrit: "ब्राह्मण",
-    description: "Discover the ritual explanations and theological literature associated with the Vedas.",
+    description:
+      "Discover the ritual explanations and theological literature associated with the Vedas.",
   },
   {
     slug: "aranyakas",
     number: "03",
     title: "Aranyakas",
     sanskrit: "आरण्यक",
-    description: "Explore contemplative teachings and symbolic interpretations of Vedic ritual.",
+    description:
+      "Explore contemplative teachings and symbolic interpretations of Vedic ritual.",
   },
   {
     slug: "upanishads",
     number: "04",
     title: "Upanishads",
     sanskrit: "उपनिषद्",
-    description: "Study Brahman, Atman, consciousness, knowledge and liberation.",
+    description:
+      "Study Brahman, Atman, consciousness, knowledge and liberation.",
   },
   {
     slug: "vedangas",
     number: "05",
     title: "Vedangas",
     sanskrit: "वेदाङ्ग",
-    description: "Explore the six disciplines supporting Vedic study and preservation.",
+    description:
+      "Explore the six disciplines supporting Vedic study and preservation.",
   },
   {
     slug: "upavedas",
     number: "06",
     title: "Upavedas",
     sanskrit: "उपवेद",
-    description: "Discover traditional classifications of applied knowledge.",
+    description:
+      "Discover traditional classifications of applied knowledge.",
   },
   {
     slug: "itihasas",
     number: "07",
     title: "Itihasas",
     sanskrit: "इतिहास",
-    description: "Explore the Ramayana, Mahabharata and Bhagavad Gita.",
+    description:
+      "Explore the Ramayana, Mahabharata and Bhagavad Gita.",
   },
   {
     slug: "puranas",
     number: "08",
     title: "Puranas",
     sanskrit: "पुराण",
-    description: "Explore Puranic literature, cosmology, genealogies and sacred narratives.",
+    description:
+      "Explore Puranic literature, cosmology, genealogies and sacred narratives.",
   },
   {
     slug: "darshanas",
     number: "09",
     title: "Darshanas",
     sanskrit: "दर्शन",
-    description: "Study the six classical schools of Indian philosophy.",
+    description:
+      "Study the six classical schools of Indian philosophy.",
   },
   {
     slug: "dharma-sutras",
     number: "10",
     title: "Dharma and Sutra Literature",
     sanskrit: "धर्मशास्त्र",
-    description: "Explore Dharma traditions, Sutras, social thought and classical texts.",
+    description:
+      "Explore Dharma traditions, Sutras, social thought and classical texts.",
   },
   {
     slug: "knowledge-systems",
     number: "11",
     title: "Traditional Knowledge Systems",
     sanskrit: "विद्या",
-    description: "Explore astronomy, mathematics, Ayurveda, linguistics and architecture.",
+    description:
+      "Explore astronomy, mathematics, Ayurveda, linguistics and architecture.",
   },
   {
     slug: "history-civilizations",
     number: "12",
     title: "History and Civilizations",
     sanskrit: "इतिहास एवं संस्कृति",
-    description: "Explore Sanskrit, archaeology, chronology and ancient Indian civilizations.",
+    description:
+      "Explore Sanskrit, archaeology, chronology and ancient Indian civilizations.",
   },
 ];
 
+// ==========================================
+// CATEGORY FUNCTIONS
+// ==========================================
+
 export function getCategory(slug: string) {
-  return categories.find((item) => item.slug === slug);
+  return categories.find(
+    (item) => item.slug === slug
+  );
 }
 
 function getCategoryDirectory(slug: string) {
   return path.join(CONTENT_DIR, slug);
 }
 
-export function getArticles(categorySlug: string): Article[] {
+// ==========================================
+// ARTICLE FUNCTIONS
+// ==========================================
+
+export function getArticles(
+  categorySlug: string
+): Article[] {
   const directory = getCategoryDirectory(categorySlug);
 
-  if (!fs.existsSync(directory)) return [];
+  // Check whether the category directory exists
+  if (!fs.existsSync(directory)) {
+    console.warn(
+      `[Library] Category directory not found: ${directory}`
+    );
 
-  return fs
+    return [];
+  }
+
+  // Find all MDX files
+  const files = fs
     .readdirSync(directory)
-    .filter((file) => file.endsWith(".mdx"))
-    .map((file) => {
-      const filePath = path.join(directory, file);
-      const raw = fs.readFileSync(filePath, "utf8");
-      const { data, content } = matter(raw);
+    .filter((file) => file.endsWith(".mdx"));
 
-      return {
-        slug: file.replace(/\.mdx$/, ""),
-        category: categorySlug,
-        title: data.title ?? "Untitled Article",
-        description: data.description ?? "",
-        date: data.date ?? "",
-        author: data.author ?? "Mickyt Editorial",
-        readingTime: data.readingTime ?? "5 min",
-        tags: data.tags ?? [],
-        references: data.references ?? [],
-        sourceType: data.sourceType ?? "Research and editorial",
-        content,
-      };
-    })
-    .sort((a, b) => a.title.localeCompare(b.title));
+  // Parse each MDX article
+  const articles: Article[] = files.map((file) => {
+    const filePath = path.join(directory, file);
+
+    // Read file content
+    const raw = fs.readFileSync(filePath, "utf8");
+
+    // Remove UTF-8 BOM and leading whitespace
+    const normalizedRaw = raw
+      .replace(/^\uFEFF/, "")
+      .trimStart();
+
+    // Parse frontmatter
+    const { data, content } = matter(normalizedRaw);
+
+    // Validate article title
+    const title =
+      typeof data.title === "string"
+        ? data.title.trim()
+        : "";
+
+    if (!title) {
+      console.error(
+        "[Library] Frontmatter parsing failed:",
+        {
+          filePath,
+          rawStart: JSON.stringify(
+            raw.slice(0, 100)
+          ),
+          parsedData: data,
+        }
+      );
+
+      throw new Error(
+        `[Library] Missing or invalid title in MDX file: ${filePath}`
+      );
+    }
+
+    // Normalize metadata
+    const description =
+      typeof data.description === "string"
+        ? data.description.trim()
+        : "";
+
+    const date =
+      typeof data.date === "string"
+        ? data.date
+        : "";
+
+    const author =
+      typeof data.author === "string"
+        ? data.author
+        : "Mickyt Editorial";
+
+    const readingTime =
+      typeof data.readingTime === "string"
+        ? data.readingTime
+        : "5 min";
+
+    const tags = Array.isArray(data.tags)
+      ? data.tags.filter(
+          (tag: unknown): tag is string =>
+            typeof tag === "string"
+        )
+      : [];
+
+    const references = Array.isArray(
+      data.references
+    )
+      ? data.references.filter(
+          (reference: unknown): reference is string =>
+            typeof reference === "string"
+        )
+      : [];
+
+    const sourceType =
+      typeof data.sourceType === "string"
+        ? data.sourceType
+        : "Research and editorial";
+
+    return {
+      slug: file.replace(/\.mdx$/, ""),
+      category: categorySlug,
+      title,
+      description,
+      date,
+      author,
+      readingTime,
+      tags,
+      references,
+      sourceType,
+      content,
+    };
+  });
+
+  // Sort articles alphabetically by title
+  return articles.sort((a, b) =>
+    a.title.localeCompare(b.title)
+  );
 }
+
+// ==========================================
+// SINGLE ARTICLE
+// ==========================================
 
 export function getArticle(
   categorySlug: string,
@@ -164,6 +288,10 @@ export function getArticle(
     (article) => article.slug === articleSlug
   );
 }
+
+// ==========================================
+// ALL ARTICLES
+// ==========================================
 
 export function getAllArticles(): Article[] {
   return categories.flatMap((category) =>

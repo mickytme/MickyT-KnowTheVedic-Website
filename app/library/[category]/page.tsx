@@ -36,17 +36,13 @@ export default async function CategoryPage({
             ← Knowledge Library
           </Link>
 
-          <p className="text-[#c6a568] mt-12 tracking-widest text-sm">
-            COLLECTION {category.number}
-          </p>
-
-          <p className="text-[#c6a568] text-xl mt-4">
-            {category.sanskrit}
-          </p>
-
           <h1 className="text-6xl md:text-7xl mt-3">
             {category.title}
           </h1>
+
+          <p className="text-[#c6a568] text-xl mt-1">
+            {category.sanskrit}
+          </p>
 
           <p className="max-w-2xl text-[#d4c3a1] leading-8 mt-6">
             {category.description}
