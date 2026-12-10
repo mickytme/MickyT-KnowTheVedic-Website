@@ -73,7 +73,7 @@ export default function Home() {
 
           <nav className="hidden lg:flex gap-7 text-sm">
             <a href="#home" className="hover:text-[#c6a568]">Home</a>
-            <a href="#library" className="hover:text-[#c6a568]">Library</a>
+            <a href="/library" className="hover:text-[#c6a568]">Library</a>
             <a href="#philosophy" className="hover:text-[#c6a568]">Philosophy</a>
             <a href="#sciences" className="hover:text-[#c6a568]">Sciences</a>
             <a href="#about" className="hover:text-[#c6a568]">About</a>
