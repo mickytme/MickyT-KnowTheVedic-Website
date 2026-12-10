@@ -123,10 +123,8 @@ export default async function ArticlePage({
         <div className="manuscript-inner">
 
           {/* DECORATIVE TOP */}
-          <div className="manuscript-ornament">
-            <span>❧</span>
-            <span>✦</span>
-            <span>❧</span>
+          <div className="manuscript-top-bottom-ornament">
+            &nbsp; ॐ &nbsp;
           </div>
 
           {/* ARTICLE HEADER */}
@@ -151,12 +149,6 @@ export default async function ArticlePage({
             <p className="manuscript-description">
               {article.description}
             </p>
-
-            <div className="manuscript-meta">
-              <span>{article.author}</span>
-              <span>❧</span>
-              <span>{article.readingTime} read</span>
-            </div>
 
           </header>
 
@@ -213,8 +205,8 @@ export default async function ArticlePage({
           </footer>
 
           {/* DECORATIVE BOTTOM */}
-          <div className="manuscript-bottom-ornament">
-            ❧ &nbsp; ॐ &nbsp; ❧
+          <div className="manuscript-top-bottom-ornament">
+            &nbsp; ॐ &nbsp;
           </div>
 
         </div>
