@@ -1,17 +1,51 @@
 
+/* =========================================
+   GOOGLE FONTS
+========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
 
 @import "tailwindcss";
 
+
+/* =========================================
+   GLOBAL DESIGN TOKENS
+========================================= */
+
 :root {
+  /* Main colors */
   --ink: #24190f;
   --brown: #493020;
+
   --gold: #a47b3c;
   --gold-light: #c6a568;
+
   --parchment: #e8d8b5;
   --ivory: #f6efdf;
   --muted: #82715c;
+
+  /* Manuscript colors */
+  --paper: #f3e8ce;
+  --paper-light: #fbf5e8;
+  --paper-dark: #e6d4b2;
+
+  --ink-primary: #342419;
+  --ink-secondary: #66533d;
+  --ink-muted: #89775e;
+
+  --antique-gold: #a47b3c;
+  --border-ancient: #cdb78d;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-sanskrit: 'Noto Serif Devanagari', serif;
 }
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -23,13 +57,20 @@ html {
 
 body {
   margin: 0;
+
   background: var(--ivory);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Cormorant Garamond', serif;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
 }
 
 ::selection {
@@ -37,21 +78,55 @@ h1, h2, h3, h4 {
   color: white;
 }
 
+a {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+
+/* =========================================
+   SITE LAYOUT
+========================================= */
+
 .site-container {
   width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
 }
 
+
+/* =========================================
+   ANCIENT DECORATIVE BACKGROUND
+========================================= */
+
 .ancient-pattern {
   background-color: var(--ink);
+
   background-image:
-    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(198,165,104,.09) 31%, transparent 32%),
-    radial-gradient(circle at 50% 50%, transparent 0 48%, rgba(198,165,104,.06) 49%, transparent 50%);
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 30%,
+      rgba(198, 165, 104, .09) 31%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 48%,
+      rgba(198, 165, 104, .06) 49%,
+      transparent 50%
+    );
+
   background-size: 110px 110px;
 }
 
+
+/* =========================================
+   DECORATIVE GOLD ELEMENTS
+========================================= */
+
 .gold-line {
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -60,37 +135,57 @@ h1, h2, h3, h4 {
   );
 }
 
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  line-height: 1;
-  font-weight: 500;
-}
-
-.knowledge-card {
-  background: #fffaf0;
-  border: 1px solid #dfcfad;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.knowledge-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 35px rgba(49, 33, 18, .12);
-}
-
 .ornament {
   color: var(--gold);
   letter-spacing: .35em;
 }
 
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   KNOWLEDGE CARDS
+========================================= */
+
+.knowledge-card {
+  background: #fffaf0;
+
+  border: 1px solid #dfcfad;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 14px 35px rgba(49, 33, 18, .12);
+}
+
+
+/* =========================================
+   VEDIC BUTTONS
+========================================= */
+
 .vedic-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 13px 25px;
+
   background: var(--gold);
   color: #fffaf0;
+
   text-decoration: none;
+
   transition: background .2s ease;
 }
 
@@ -100,10 +195,14 @@ h1, h2, h3, h4 {
 
 .vedic-outline {
   display: inline-flex;
+
   padding: 12px 24px;
+
   border: 1px solid var(--gold);
   color: var(--parchment);
+
   text-decoration: none;
+
   transition: all .2s ease;
 }
 
@@ -112,246 +211,757 @@ h1, h2, h3, h4 {
   color: white;
 }
 
-@media (max-width: 640px) {
-  .site-container {
-    width: min(100% - 32px, 1180px);
-  }
-}
+
+/* =========================================
+   ANCIENT MANUSCRIPT READING SYSTEM
+========================================= */
 
 
-/* =================================
-   VEDIC MANUSCRIPT READING SYSTEM
-================================= */
-
-:root {
-  --paper: #f3e8ce;
-  --paper-light: #fbf5e8;
-  --paper-dark: #e6d4b2;
-  --ink-primary: #342419;
-  --ink-secondary: #66533d;
-  --ink-muted: #89775e;
-  --antique-gold: #a47b3c;
-  --border-ancient: #cdb78d;
-}
-
-/* Main reading environment */
+/* =========================================
+   READING ENVIRONMENT
+========================================= */
 
 .manuscript-shell {
-  background-color: #e9dcc0;
+  min-height: 100vh;
+
+  padding: 55px 24px 100px;
+
+  background-color: #302419;
+
   background-image:
     radial-gradient(
-      ellipse at 15% 20%,
-      rgba(164, 123, 60, .10),
+      ellipse at 15% 15%,
+      rgba(196, 145, 77, .18),
       transparent 45%
     ),
     radial-gradient(
       ellipse at 85% 80%,
-      rgba(111, 76, 39, .08),
+      rgba(120, 76, 34, .22),
       transparent 45%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, .015) 0px,
+      rgba(255, 255, 255, .015) 1px,
+      transparent 1px,
+      transparent 4px
     );
-  min-height: 100vh;
-  padding: 42px 20px 90px;
 }
 
-/* Individual manuscript page */
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.manuscript-breadcrumb {
+  max-width: 1040px;
+
+  margin: 0 auto 28px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  font-family: var(--font-heading);
+  font-size: 14px;
+
+  letter-spacing: .04em;
+
+  color: #d3b98c;
+}
+
+.manuscript-breadcrumb a {
+  color: #d3b98c;
+  text-decoration: none;
+}
+
+.manuscript-breadcrumb a:hover {
+  color: #f3d89e;
+}
+
+.manuscript-breadcrumb span {
+  color: var(--gold-light);
+}
+
+
+/* =========================================
+   MANUSCRIPT PAPER
+========================================= */
 
 .manuscript-page {
   position: relative;
+
   max-width: 1040px;
+
   margin: 0 auto;
-  padding: clamp(28px, 6vw, 76px);
-  background-color: var(--paper-light);
+  padding: 18px;
+
+  background-color: var(--paper);
+
   background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 4px,
-      rgba(116, 83, 42, .018) 5px
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(255, 255, 255, .35),
+      transparent 35%
     ),
     radial-gradient(
-      ellipse at 50% 0%,
-      rgba(211, 184, 133, .18),
-      transparent 70%
+      ellipse at 90% 90%,
+      rgba(116, 75, 35, .13),
+      transparent 40%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(104, 71, 35, .025) 0px,
+      rgba(104, 71, 35, .025) 1px,
+      transparent 1px,
+      transparent 5px
     );
-  border: 1px solid var(--border-ancient);
+
   box-shadow:
-    0 10px 35px rgba(59, 39, 20, .12),
-    inset 0 0 35px rgba(164, 123, 60, .055);
+    0 25px 70px rgba(0, 0, 0, .45),
+    0 5px 15px rgba(0, 0, 0, .2);
 }
 
-/* Traditional ornamental borders */
+
+/* Double ornamental borders */
 
 .manuscript-page::before {
-  content: "❈";
-  display: block;
-  text-align: center;
-  color: var(--antique-gold);
-  font-size: 27px;
-  margin-bottom: 28px;
+  content: "";
+
+  position: absolute;
+  inset: 12px;
+
+  border: 1px solid rgba(139, 100, 53, .65);
+
+  pointer-events: none;
+  z-index: 2;
 }
 
 .manuscript-page::after {
-  content: "❈";
-  display: block;
-  text-align: center;
-  color: var(--antique-gold);
-  font-size: 27px;
-  margin-top: 50px;
+  content: "";
+
+  position: absolute;
+  inset: 17px;
+
+  border: 1px solid rgba(164, 123, 60, .3);
+
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Article typography */
+
+/* Manuscript content layer */
+
+.manuscript-inner {
+  position: relative;
+  z-index: 1;
+
+  padding: 75px 65px 45px;
+}
+
+
+/* =========================================
+   MANUSCRIPT ORNAMENTS
+========================================= */
+
+.manuscript-ornament {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 30px;
+
+  margin-bottom: 48px;
+
+  color: var(--gold);
+
+  font-family: var(--font-heading);
+  font-size: 27px;
+}
+
+.manuscript-ornament span:nth-child(2) {
+  font-size: 18px;
+}
+
+.manuscript-divider {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin: 30px auto;
+
+  color: var(--gold);
+}
+
+.manuscript-divider::before,
+.manuscript-divider::after {
+  content: "";
+
+  width: 90px;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--gold)
+  );
+}
+
+.manuscript-divider::after {
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--gold)
+  );
+}
+
+.manuscript-section-ornament {
+  margin-bottom: 20px;
+
+  color: var(--gold);
+
+  text-align: center;
+  letter-spacing: .5em;
+
+  font-size: 19px;
+}
+
+.manuscript-bottom-ornament {
+  margin-top: 60px;
+
+  color: var(--gold);
+
+  text-align: center;
+
+  font-family: var(--font-sanskrit);
+  font-size: 25px;
+}
+
+
+/* =========================================
+   ARTICLE HEADER
+========================================= */
+
+.manuscript-header {
+  max-width: 740px;
+
+  margin: 0 auto 75px;
+
+  text-align: center;
+}
+
+.manuscript-sanskrit {
+  color: #946b35;
+
+  margin-bottom: 22px;
+
+  font-family: var(--font-sanskrit);
+  font-size: 16px;
+
+  letter-spacing: .25em;
+}
+
+.manuscript-collection {
+  color: #8a6b43;
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.manuscript-header h1 {
+  margin-top: 25px;
+
+  color: var(--ink-primary);
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 500;
+
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.manuscript-description {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: var(--ink-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 19px;
+
+  line-height: 2;
+  font-style: italic;
+}
+
+.manuscript-meta {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin-top: 35px;
+
+  color: #92764f;
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+
+  letter-spacing: .08em;
+}
+
+
+/* =========================================
+   SCHOLARLY ARTICLE READING EXPERIENCE
+========================================= */
 
 .article-prose {
-  color: var(--ink-primary);
-  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+
+  color: #493a29;
+
+  font-family: var(--font-body);
   font-size: 16px;
+  font-weight: 400;
+
   line-height: 1.95;
-  letter-spacing: .005em;
-  overflow-wrap: anywhere;
+  letter-spacing: 0.005em;
+
+  overflow-wrap: break-word;
 }
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+.article-prose p {
+  margin: 0 0 24px;
+
+  line-height: 1.95;
+  text-align: left;
+
+  color: #493a29;
+}
+
+/* Subtle manuscript drop cap */
+
+.article-prose > p:first-of-type::first-letter {
+  float: left;
+
+  margin: 7px 10px 0 0;
+
+  color: #986d34;
+
+  font-family: var(--font-heading);
+  font-size: 60px;
+  font-weight: 600;
+
+  line-height: 0.75;
+}
+
+/* =========================================
+   HEADING HIERARCHY
+========================================= */
 
 .article-prose h1,
 .article-prose h2,
 .article-prose h3,
 .article-prose h4 {
-  font-family: 'Cormorant Garamond', serif;
   color: #493020;
+
+  font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.2;
+
+  line-height: 1.3;
 }
+
+/* Main section */
 
 .article-prose h1 {
-  font-size: clamp(2.5rem, 5vw, 3.6rem);
-  margin: 0 0 28px;
+  margin: 55px 0 25px;
+
+  font-size: 38px;
 }
+
+/* Major headings */
 
 .article-prose h2 {
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  margin-top: 58px;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-ancient);
+  position: relative;
+
+  margin: 65px 0 25px;
+  padding-bottom: 13px;
+
+  font-size: 32px;
+
+  border-bottom: 1px solid #d8c49e;
 }
+
+.article-prose h2::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: 65px;
+  height: 2px;
+
+  background: #a47b3c;
+}
+
+/* Subheadings */
 
 .article-prose h3 {
-  font-size: 1.65rem;
-  margin-top: 35px;
-  margin-bottom: 14px;
+  margin: 40px 0 16px;
+
+  font-size: 25px;
+  color: #70502f;
 }
 
-.article-prose p {
-  margin-bottom: 24px;
+/* Minor headings */
+
+.article-prose h4 {
+  margin: 30px 0 12px;
+
+  font-size: 20px;
+  color: #80633f;
 }
+
+/* =========================================
+   EMPHASIS
+========================================= */
 
 .article-prose strong {
-  color: #51351d;
+  color: #493020;
   font-weight: 700;
 }
 
-.article-prose a {
-  color: #946b2f;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.article-prose em {
+  color: #80633f;
 }
+
+/* =========================================
+   LISTS
+========================================= */
 
 .article-prose ul,
 .article-prose ol {
+  margin: 25px 0 30px;
   padding-left: 28px;
-  margin: 24px 0;
 }
 
 .article-prose li {
-  padding-left: 5px;
+  padding-left: 7px;
   margin-bottom: 12px;
+
+  line-height: 1.85;
 }
 
 .article-prose li::marker {
-  color: var(--antique-gold);
+  color: #a47b3c;
 }
+
+/* Nested lists */
+
+.article-prose li ul,
+.article-prose li ol {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   BLOCKQUOTES
+========================================= */
 
 .article-prose blockquote {
-  margin: 35px 0;
-  padding: 24px 28px;
+  position: relative;
+
+  margin: 38px 0;
+  padding: 25px 30px;
+
   background: #efe3c9;
-  border-left: 3px solid var(--antique-gold);
+
+  border-left: 3px solid #a47b3c;
+
   color: #60472d;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.35rem;
-  line-height: 1.65;
+
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+
+  line-height: 1.8;
 }
 
-.article-prose hr {
-  border: 0;
-  border-top: 1px solid var(--border-ancient);
-  margin: 42px 0;
+.article-prose blockquote p {
+  color: inherit;
+  margin-bottom: 12px;
 }
 
-/* Sanskrit verse panel */
-
-.sanskrit-panel {
-  background: #eee0c0;
-  border: 1px solid #cdb78d;
-  padding: 28px;
-  margin: 32px 0;
-  text-align: center;
-  box-shadow: inset 0 0 20px rgba(164, 123, 60, .07);
+.article-prose blockquote p:last-child {
+  margin-bottom: 0;
 }
 
-.sanskrit-panel .verse {
-  font-family: 'Noto Serif Devanagari', serif;
-  font-size: clamp(1.25rem, 3vw, 1.7rem);
-  line-height: 2.2;
+/* =========================================
+   LINKS
+========================================= */
+
+.article-prose a {
+  color: #946b2f;
+
+  text-decoration: underline;
+  text-decoration-color: rgba(148, 107, 47, 0.35);
+
+  text-underline-offset: 4px;
+}
+
+.article-prose a:hover {
   color: #493020;
 }
 
+/* =========================================
+   HORIZONTAL DIVIDERS
+========================================= */
+
+.article-prose hr {
+  border: none;
+
+  height: 1px;
+
+  margin: 50px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #cdb78d,
+    transparent
+  );
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.article-prose table {
+  width: 100%;
+
+  margin: 35px 0;
+
+  border-collapse: collapse;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  background: rgba(255, 250, 240, 0.45);
+}
+
+.article-prose th {
+  padding: 15px;
+
+  background: #e6d4b2;
+
+  color: #493020;
+
+  font-weight: 700;
+  text-align: left;
+
+  border: 1px solid #cdb78d;
+}
+
+.article-prose td {
+  padding: 13px 15px;
+
+  color: #574735;
+
+  border: 1px solid #d8c49e;
+
+  vertical-align: top;
+}
+
+.article-prose tr:nth-child(even) {
+  background: rgba(164, 123, 60, 0.055);
+}
+
+/* =========================================
+   INLINE CODE
+========================================= */
+
+.article-prose code {
+  padding: 3px 7px;
+
+  border-radius: 3px;
+
+  background: rgba(90, 65, 36, 0.1);
+
+  color: #79522a;
+
+  font-family: monospace;
+  font-size: 0.88em;
+}
+
+/* =========================================
+   CODE BLOCKS
+========================================= */
+
+.article-prose pre {
+  overflow-x: auto;
+
+  margin: 30px 0;
+  padding: 22px;
+
+  background: #382a1e;
+
+  border: 1px solid #a47b3c;
+  border-radius: 4px;
+
+  color: #ead8b6;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.article-prose pre code {
+  padding: 0;
+
+  background: transparent;
+  color: inherit;
+}
+
+/* =========================================
+   IMAGES
+========================================= */
+
+.article-prose img {
+  display: block;
+
+  max-width: 100%;
+  height: auto;
+
+  margin: 35px auto;
+
+  border: 1px solid #cdb78d;
+
+  box-shadow:
+    0 5px 18px rgba(59, 39, 20, 0.12);
+}
+
+/* =========================================
+   SANSKRIT VERSES
+========================================= */
+
+.sanskrit-panel {
+  margin: 38px 0;
+  padding: 30px;
+
+  background: #efe3c9;
+
+  border: 1px solid #cdb78d;
+
+  text-align: center;
+
+  box-shadow:
+    inset 0 0 20px rgba(164, 123, 60, .07);
+}
+
+.sanskrit-panel .verse {
+  color: #493020;
+
+  font-family: var(--font-sanskrit);
+
+  font-size: clamp(21px, 3vw, 27px);
+  line-height: 2.1;
+}
+
 .sanskrit-panel .transliteration {
+  margin-top: 18px;
+
   color: #80633f;
+
+  font-family: var(--font-heading);
+  font-size: 17px;
+
   font-style: italic;
-  margin-top: 16px;
 }
 
 .sanskrit-panel .translation {
-  border-top: 1px solid var(--border-ancient);
-  margin-top: 20px;
-  padding-top: 18px;
+  margin-top: 22px;
+  padding-top: 20px;
+
+  border-top: 1px solid #cdb78d;
+
   color: #574735;
-  line-height: 1.8;
+
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-/* Reading information panels */
+/* =========================================
+   READING NOTES
+========================================= */
 
 .reading-note {
+  margin: 32px 0;
+  padding: 22px 25px;
+
   background: #f0e5d0;
+
   border: 1px solid #dfcfad;
-  border-left: 3px solid var(--antique-gold);
-  padding: 22px 26px;
-  margin: 30px 0;
-  color: var(--ink-secondary);
-  line-height: 1.8;
+  border-left: 3px solid #a47b3c;
+
+  color: #66533d;
+
+  font-size: 15px;
+  line-height: 1.9;
 }
 
 .reading-label {
-  color: var(--antique-gold);
+  margin-bottom: 10px;
+
+  color: #a47b3c;
+
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: .18em;
-  margin-bottom: 10px;
+
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-/* Article contents navigation */
+/* =========================================
+   TABLE OF CONTENTS
+========================================= */
 
 .article-toc {
+  margin: 30px 0;
+  padding: 24px 28px;
+
   background: #f0e5d0;
+
   border: 1px solid #d8c49e;
-  padding: 24px;
 }
 
 .article-toc a {
   display: block;
+
+  padding: 8px 0;
+
   color: #60472d;
-  padding: 7px 0;
+
   font-size: 14px;
+
   text-decoration: none;
 }
 
@@ -359,27 +969,472 @@ h1, h2, h3, h4 {
   color: #a47b3c;
 }
 
-/* Mobile reading */
+/* =========================================
+   TEXTUAL REFERENCES
+========================================= */
 
-@media (max-width: 640px) {
-  .manuscript-shell {
-    padding: 16px 10px 45px;
-  }
+.manuscript-references {
+  max-width: 740px;
+  margin: 75px auto 0;
 
-  .manuscript-page {
-    padding: 25px 20px;
-  }
+  padding-top: 35px;
+
+  border-top: 1px solid #cdb78d;
+}
+
+.manuscript-references h2 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+
+  color: #493020;
+}
+
+.manuscript-references ol {
+  padding-left: 25px;
+
+  color: #665039;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.manuscript-references li {
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   RESPONSIVE READING
+========================================= */
+
+@media (max-width: 768px) {
 
   .article-prose {
     font-size: 15px;
     line-height: 1.9;
   }
 
+  .article-prose h1 {
+    font-size: 32px;
+  }
+
   .article-prose h2 {
+    font-size: 27px;
+    margin-top: 45px;
+  }
+
+  .article-prose h3 {
+    font-size: 22px;
+    margin-top: 32px;
+  }
+
+  .article-prose h4 {
+    font-size: 19px;
+  }
+
+  .article-prose p {
+    text-align: left;
+    margin-bottom: 21px;
+  }
+
+  .article-prose > p:first-of-type::first-letter {
+    font-size: 52px;
+  }
+
+  .article-prose blockquote {
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .article-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .sanskrit-panel {
+    padding: 22px 16px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .article-prose {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .article-prose h2 {
+    font-size: 25px;
+  }
+
+  .article-prose h3 {
+    font-size: 21px;
+  }
+
+  .article-prose blockquote {
+    margin: 28px 0;
+    padding: 18px;
+  }
+
+  .article-prose ul,
+  .article-prose ol {
+    padding-left: 23px;
+  }
+
+}
+
+/* =========================================
+   SANSKRIT VERSE PANELS
+========================================= */
+
+.sanskrit-panel {
+  margin: 35px 0;
+
+  padding: 28px;
+
+  background: #eee0c0;
+
+  border: 1px solid var(--border-ancient);
+
+  text-align: center;
+
+  box-shadow:
+    inset 0 0 20px rgba(164, 123, 60, .07);
+}
+
+.sanskrit-panel .verse {
+  color: #493020;
+
+  font-family: var(--font-sanskrit);
+
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+
+  line-height: 2.2;
+}
+
+.sanskrit-panel .transliteration {
+  margin-top: 16px;
+
+  color: #80633f;
+
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 17px;
+}
+
+.sanskrit-panel .translation {
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border-ancient);
+
+  color: #574735;
+
+  font-family: var(--font-heading);
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   READING NOTES
+========================================= */
+
+.reading-note {
+  margin: 30px 0;
+
+  padding: 22px 26px;
+
+  background: #f0e5d0;
+
+  border: 1px solid #dfcfad;
+  border-left: 3px solid var(--antique-gold);
+
+  color: var(--ink-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+.reading-label {
+  margin-bottom: 10px;
+
+  color: var(--antique-gold);
+
+  font-family: var(--font-body);
+  font-size: 11px;
+
+  font-weight: 700;
+  letter-spacing: .18em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   ARTICLE TABLE OF CONTENTS
+========================================= */
+
+.article-toc {
+  padding: 24px;
+
+  background: #f0e5d0;
+
+  border: 1px solid #d8c49e;
+}
+
+.article-toc a {
+  display: block;
+
+  padding: 7px 0;
+
+  color: #60472d;
+
+  font-family: var(--font-heading);
+  font-size: 17px;
+
+  text-decoration: none;
+}
+
+.article-toc a:hover {
+  color: var(--antique-gold);
+}
+
+
+/* =========================================
+   TEXTUAL REFERENCES
+========================================= */
+
+.manuscript-references {
+  max-width: 720px;
+
+  margin: 90px auto 0;
+
+  padding-top: 45px;
+
+  border-top: 1px solid var(--border-ancient);
+}
+
+.manuscript-section-ornament {
+  margin-bottom: 20px;
+
+  color: var(--gold);
+
+  text-align: center;
+  letter-spacing: .5em;
+
+  font-size: 19px;
+}
+
+.manuscript-references h2 {
+  margin-bottom: 15px;
+
+  color: #553923;
+
+  text-align: center;
+
+  font-family: var(--font-heading);
+  font-size: 34px;
+
+  font-weight: 500;
+}
+
+.references-description {
+  margin-bottom: 25px;
+
+  color: #92764f;
+
+  text-align: center;
+
+  font-family: var(--font-heading);
+  font-size: 17px;
+
+  font-style: italic;
+}
+
+.manuscript-references ol {
+  padding-left: 25px;
+
+  color: #665039;
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+
+  line-height: 1.9;
+}
+
+.manuscript-references li {
+  margin-bottom: 12px;
+
+  padding-left: 7px;
+}
+
+.manuscript-references li::marker {
+  color: var(--antique-gold);
+}
+
+
+/* =========================================
+   MANUSCRIPT FOOTER
+========================================= */
+
+.manuscript-footer {
+  max-width: 720px;
+
+  margin: 65px auto 0;
+
+  padding-top: 25px;
+
+  border-top: 1px solid var(--border-ancient);
+
+  display: flex;
+
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  color: #92764f;
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+}
+
+.manuscript-footer a {
+  color: #91652e;
+
+  text-decoration: none;
+}
+
+.manuscript-footer a:hover {
+  color: #493321;
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .manuscript-shell {
+    padding: 25px 12px 60px;
+  }
+
+  .manuscript-page {
+    padding: 10px;
+  }
+
+  .manuscript-page::before {
+    inset: 7px;
+  }
+
+  .manuscript-page::after {
+    inset: 11px;
+  }
+
+  .manuscript-inner {
+    padding: 50px 22px 30px;
+  }
+
+  .manuscript-header {
+    margin-bottom: 50px;
+  }
+
+  .manuscript-header h1 {
+    font-size: 39px;
+  }
+
+  .manuscript-description {
+    font-size: 17px;
+  }
+
+  .article-prose {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .article-prose h1 {
+    font-size: 31px;
+  }
+
+  .article-prose h2 {
+    font-size: 27px;
     margin-top: 42px;
+  }
+
+  .article-prose h3 {
+    font-size: 23px;
+  }
+
+  .article-prose p {
+    text-align: left;
+  }
+
+  .article-prose blockquote {
+    padding: 20px;
+    font-size: 19px;
+  }
+
+  .article-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .manuscript-references {
+    margin-top: 60px;
+  }
+
+  .manuscript-footer {
+    flex-direction: column;
   }
 
   .sanskrit-panel {
     padding: 20px 14px;
   }
+
+  .site-container {
+    width: min(100% - 32px, 1180px);
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .manuscript-inner {
+    padding: 42px 16px 25px;
+  }
+
+  .manuscript-header h1 {
+    font-size: 33px;
+  }
+
+  .manuscript-ornament {
+    gap: 18px;
+  }
+
+  .manuscript-meta {
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .article-prose {
+    font-size: 16px;
+  }
+
+  .article-prose h2 {
+    font-size: 24px;
+  }
+
 }

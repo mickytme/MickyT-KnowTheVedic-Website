@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import {
-  categories,
   getAllArticles,
   getArticle,
   getCategory,
@@ -72,95 +71,122 @@ export default async function ArticlePage({
     <main className="manuscript-shell">
 
       {/* BREADCRUMB */}
-      <div className="max-w-[1040px] mx-auto mb-7 text-sm">
-        <Link href="/library" className="text-[#946b2f]">
+      <div className="manuscript-breadcrumb">
+        <Link href="/library">
           Knowledge Library
         </Link>
 
-        <span className="mx-2 text-[#89775e]">/</span>
+        <span>✦</span>
 
-        <Link
-          href={`/library/${categorySlug}`}
-          className="text-[#946b2f]"
-        >
+        <Link href={`/library/${categorySlug}`}>
           {category.title}
         </Link>
       </div>
 
-      {/* MANUSCRIPT */}
+      {/* ANCIENT MANUSCRIPT */}
       <article className="manuscript-page">
 
-        {/* ARTICLE HEADING */}
-        <header className="text-center max-w-3xl mx-auto mb-14">
-          <p className="text-xs tracking-[.25em] text-[#a47b3c]">
-            {category.sanskrit}
-          </p>
+        <div className="manuscript-inner">
 
-          <p className="text-sm text-[#89775e] mt-5">
-            {category.title}
-          </p>
-
-          <h1 className="font-serif text-5xl md:text-7xl text-[#493020] mt-5 leading-tight">
-            {article.title}
-          </h1>
-
-          <div className="gold-line w-28 mx-auto my-7" />
-
-          <p className="text-[#66533d] leading-8">
-            {article.description}
-          </p>
-
-          <div className="text-xs text-[#89775e] mt-7">
-            {article.author} · {article.readingTime} read
+          {/* DECORATIVE TOP */}
+          <div className="manuscript-ornament">
+            <span>❧</span>
+            <span>✦</span>
+            <span>❧</span>
           </div>
-        </header>
 
-        {/* ARTICLE BODY */}
-        <div className="max-w-[720px] mx-auto article-prose">
-          <MDXRemote
-            source={article.content}
-            components={components}
-          />
-        </div>
+          {/* ARTICLE HEADER */}
+          <header className="manuscript-header">
 
-        {/* ARTICLE REFERENCES */}
-        <section className="max-w-[720px] mx-auto mt-16 pt-8 border-t border-[#cdb78d]">
-          <h2 className="font-serif text-3xl text-[#493020]">
-            Textual References
-          </h2>
-
-          <p className="text-sm text-[#89775e] mt-3 mb-5">
-            Sources and further reading for this article.
-          </p>
-
-          {article.references.length > 0 ? (
-            <ol className="list-decimal pl-6 space-y-3 text-sm text-[#66533d]">
-              {article.references.map((reference) => (
-                <li key={reference}>{reference}</li>
-              ))}
-            </ol>
-          ) : (
-            <p className="text-sm text-[#89775e]">
-              References are being prepared.
+            <p className="manuscript-sanskrit">
+              {category.sanskrit}
             </p>
-          )}
-        </section>
 
-        {/* ARTICLE FOOTER */}
-        <div className="max-w-[720px] mx-auto mt-14 pt-7 border-t border-[#cdb78d] flex justify-between flex-wrap gap-4 text-sm">
-          <span className="text-[#89775e]">
-            Source: {article.sourceType}
-          </span>
+            <p className="manuscript-collection">
+              {category.title}
+            </p>
 
-          <Link
-            href={`/library/${categorySlug}`}
-            className="text-[#946b2f]"
-          >
-            ← Return to collection
-          </Link>
+            <h1>
+              {article.title}
+            </h1>
+
+            <div className="manuscript-divider">
+              <span>✦</span>
+            </div>
+
+            <p className="manuscript-description">
+              {article.description}
+            </p>
+
+            <div className="manuscript-meta">
+              <span>{article.author}</span>
+              <span>❧</span>
+              <span>{article.readingTime} read</span>
+            </div>
+
+          </header>
+
+          {/* ARTICLE CONTENT */}
+          <div className="article-prose">
+            <MDXRemote
+              source={article.content}
+              components={components}
+            />
+          </div>
+
+          {/* TEXTUAL REFERENCES */}
+          <section className="manuscript-references">
+
+            <div className="manuscript-section-ornament">
+              ❧ ✦ ❧
+            </div>
+
+            <h2>
+              Textual References
+            </h2>
+
+            <p className="references-description">
+              Sources and further reading for this article.
+            </p>
+
+            {article.references.length > 0 ? (
+              <ol>
+                {article.references.map((reference) => (
+                  <li key={reference}>
+                    {reference}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p>
+                References are being prepared.
+              </p>
+            )}
+
+          </section>
+
+          {/* FOOTER */}
+          <footer className="manuscript-footer">
+
+            <span>
+              Source: {article.sourceType}
+            </span>
+
+            <Link href={`/library/${categorySlug}`}>
+              ← Return to collection
+            </Link>
+
+          </footer>
+
+          {/* DECORATIVE BOTTOM */}
+          <div className="manuscript-bottom-ornament">
+            ❧ &nbsp; ॐ &nbsp; ❧
+          </div>
+
         </div>
 
       </article>
+
     </main>
   );
 }
