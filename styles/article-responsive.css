@@ -1,0 +1,81 @@
+/* =========================================
+   RESPONSIVE READING
+========================================= */
+
+@media (max-width: 768px) {
+
+  .article-prose {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .article-prose h1 {
+    font-size: 32px;
+  }
+
+  .article-prose h2 {
+    font-size: 27px;
+    margin-top: 45px;
+  }
+
+  .article-prose h3 {
+    font-size: 22px;
+    margin-top: 32px;
+  }
+
+  .article-prose h4 {
+    font-size: 19px;
+  }
+
+  .article-prose p {
+    text-align: left;
+    margin-bottom: 21px;
+  }
+
+  .article-prose > p:first-of-type::first-letter {
+    font-size: 52px;
+  }
+
+  .article-prose blockquote {
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .article-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: normal;
+  }
+
+  .sanskrit-panel {
+    padding: 22px 16px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .article-prose {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .article-prose h2 {
+    font-size: 25px;
+  }
+
+  .article-prose h3 {
+    font-size: 21px;
+  }
+
+  .article-prose blockquote {
+    margin: 28px 0;
+    padding: 18px;
+  }
+
+  .article-prose ul,
+  .article-prose ol {
+    padding-left: 23px;
+  }
+
+}

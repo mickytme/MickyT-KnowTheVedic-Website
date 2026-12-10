@@ -1,0 +1,228 @@
+
+/* =========================================
+   GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   MANUSCRIPT STYLES
+   ========================================= */
+
+@import "./manuscript-layout.css";
+@import "./article-content.css";
+@import "./article-responsive.css";
+@import "./manuscript-components.css";
+@import "./layout-responsive.css";
+
+/* =========================================
+   GLOBAL DESIGN TOKENS
+========================================= */
+
+:root {
+  /* Main colors */
+  --ink: #24190f;
+  --brown: #493020;
+
+  --gold: #a47b3c;
+  --gold-light: #c6a568;
+
+  --parchment: #e8d8b5;
+  --ivory: #f6efdf;
+  --muted: #82715c;
+
+  /* Manuscript colors */
+  --paper: #f3e8ce;
+  --paper-light: #fbf5e8;
+  --paper-dark: #e6d4b2;
+
+  --ink-primary: #342419;
+  --ink-secondary: #66533d;
+  --ink-muted: #89775e;
+
+  --antique-gold: #a47b3c;
+  --border-ancient: #cdb78d;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-sanskrit: 'Noto Serif Devanagari', serif;
+}
+
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  background: var(--ivory);
+  color: var(--ink);
+
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background: var(--gold);
+  color: white;
+}
+
+a {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+
+/* =========================================
+   SITE LAYOUT
+========================================= */
+
+.site-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+
+/* =========================================
+   ANCIENT DECORATIVE BACKGROUND
+========================================= */
+
+.ancient-pattern {
+  background-color: var(--ink);
+
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 30%,
+      rgba(198, 165, 104, .09) 31%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 48%,
+      rgba(198, 165, 104, .06) 49%,
+      transparent 50%
+    );
+
+  background-size: 110px 110px;
+}
+
+
+/* =========================================
+   DECORATIVE GOLD ELEMENTS
+========================================= */
+
+.gold-line {
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: .35em;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   KNOWLEDGE CARDS
+========================================= */
+
+.knowledge-card {
+  background: #fffaf0;
+
+  border: 1px solid #dfcfad;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 14px 35px rgba(49, 33, 18, .12);
+}
+
+
+/* =========================================
+   VEDIC BUTTONS
+========================================= */
+
+.vedic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 25px;
+
+  background: var(--gold);
+  color: #fffaf0;
+
+  text-decoration: none;
+
+  transition: background .2s ease;
+}
+
+.vedic-button:hover {
+  background: var(--brown);
+}
+
+.vedic-outline {
+  display: inline-flex;
+
+  padding: 12px 24px;
+
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+
+  text-decoration: none;
+
+  transition: all .2s ease;
+}
+
+.vedic-outline:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* Keep the global container's small-screen override after imported styles. */
+@media (max-width: 768px) {
+  .site-container {
+    width: min(100% - 32px, 1180px);
+  }
+}

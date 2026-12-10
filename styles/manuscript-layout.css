@@ -1,0 +1,309 @@
+/* =========================================
+   ANCIENT MANUSCRIPT READING SYSTEM
+========================================= */
+
+
+/* =========================================
+   READING ENVIRONMENT
+========================================= */
+
+.manuscript-shell {
+  min-height: 100vh;
+
+  padding: 55px 24px 100px;
+
+  background-color: #302419;
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(196, 145, 77, .18),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(120, 76, 34, .22),
+      transparent 45%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, .015) 0px,
+      rgba(255, 255, 255, .015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.manuscript-breadcrumb {
+  max-width: 1040px;
+
+  margin: 0 auto 28px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  font-family: var(--font-heading);
+  font-size: 14px;
+
+  letter-spacing: .04em;
+
+  color: #d3b98c;
+}
+
+.manuscript-breadcrumb a {
+  color: #d3b98c;
+  text-decoration: none;
+}
+
+.manuscript-breadcrumb a:hover {
+  color: #f3d89e;
+}
+
+.manuscript-breadcrumb span {
+  color: var(--gold-light);
+}
+
+
+/* =========================================
+   MANUSCRIPT PAPER
+========================================= */
+
+.manuscript-page {
+  position: relative;
+
+  max-width: 1040px;
+
+  margin: 0 auto;
+  padding: 18px;
+
+  background-color: var(--paper);
+
+  background-image:
+    radial-gradient(
+      ellipse at 10% 10%,
+      rgba(255, 255, 255, .35),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(116, 75, 35, .13),
+      transparent 40%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(104, 71, 35, .025) 0px,
+      rgba(104, 71, 35, .025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, .45),
+    0 5px 15px rgba(0, 0, 0, .2);
+}
+
+
+/* Double ornamental borders */
+
+.manuscript-page::before {
+  content: "";
+
+  position: absolute;
+  inset: 12px;
+
+  border: 1px solid rgba(139, 100, 53, .65);
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+.manuscript-page::after {
+  content: "";
+
+  position: absolute;
+  inset: 17px;
+
+  border: 1px solid rgba(164, 123, 60, .3);
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* Manuscript content layer */
+
+.manuscript-inner {
+  position: relative;
+  z-index: 1;
+
+  padding: 75px 65px 45px;
+}
+
+
+/* =========================================
+   MANUSCRIPT ORNAMENTS
+========================================= */
+
+.manuscript-ornament {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 30px;
+
+  margin-bottom: 48px;
+
+  color: var(--gold);
+
+  font-family: var(--font-heading);
+  font-size: 27px;
+}
+
+.manuscript-ornament span:nth-child(2) {
+  font-size: 18px;
+}
+
+.manuscript-divider {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin: 30px auto;
+
+  color: var(--gold);
+}
+
+.manuscript-divider::before,
+.manuscript-divider::after {
+  content: "";
+
+  width: 90px;
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--gold)
+  );
+}
+
+.manuscript-divider::after {
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--gold)
+  );
+}
+
+.manuscript-section-ornament {
+  margin-bottom: 20px;
+
+  color: var(--gold);
+
+  text-align: center;
+  letter-spacing: .5em;
+
+  font-size: 19px;
+}
+
+.manuscript-bottom-ornament {
+  margin-top: 60px;
+
+  color: var(--gold);
+
+  text-align: center;
+
+  font-family: var(--font-sanskrit);
+  font-size: 25px;
+}
+
+
+/* =========================================
+   ARTICLE HEADER
+========================================= */
+
+.manuscript-header {
+  max-width: 740px;
+
+  margin: 0 auto 75px;
+
+  text-align: center;
+}
+
+.manuscript-sanskrit {
+  color: #946b35;
+
+  margin-bottom: 22px;
+
+  font-family: var(--font-sanskrit);
+  font-size: 16px;
+
+  letter-spacing: .25em;
+}
+
+.manuscript-collection {
+  color: #8a6b43;
+
+  font-family: var(--font-heading);
+  font-size: 16px;
+
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.manuscript-header h1 {
+  margin-top: 25px;
+
+  color: var(--ink-primary);
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 500;
+
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.manuscript-description {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: var(--ink-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 19px;
+
+  line-height: 2;
+  font-style: italic;
+}
+
+.manuscript-meta {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin-top: 35px;
+
+  color: #92764f;
+
+  font-family: var(--font-heading);
+  font-size: 15px;
+
+  letter-spacing: .08em;
+}

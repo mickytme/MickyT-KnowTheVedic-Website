@@ -1,0 +1,117 @@
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .manuscript-shell {
+    padding: 25px 12px 60px;
+  }
+
+  .manuscript-page {
+    padding: 10px;
+  }
+
+  .manuscript-page::before {
+    inset: 7px;
+  }
+
+  .manuscript-page::after {
+    inset: 11px;
+  }
+
+  .manuscript-inner {
+    padding: 50px 22px 30px;
+  }
+
+  .manuscript-header {
+    margin-bottom: 50px;
+  }
+
+  .manuscript-header h1 {
+    font-size: 39px;
+  }
+
+  .manuscript-description {
+    font-size: 17px;
+  }
+
+  .article-prose {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .article-prose h1 {
+    font-size: 31px;
+  }
+
+  .article-prose h2 {
+    font-size: 27px;
+    margin-top: 42px;
+  }
+
+  .article-prose h3 {
+    font-size: 23px;
+  }
+
+  .article-prose p {
+    text-align: left;
+  }
+
+  .article-prose blockquote {
+    padding: 20px;
+    font-size: 19px;
+  }
+
+  .article-prose table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .manuscript-references {
+    margin-top: 60px;
+  }
+
+  .manuscript-footer {
+    flex-direction: column;
+  }
+
+  .sanskrit-panel {
+    padding: 20px 14px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .manuscript-inner {
+    padding: 42px 16px 25px;
+  }
+
+  .manuscript-header h1 {
+    font-size: 33px;
+  }
+
+  .manuscript-ornament {
+    gap: 18px;
+  }
+
+  .manuscript-meta {
+    gap: 9px;
+    font-size: 13px;
+  }
+
+  .article-prose {
+    font-size: 16px;
+  }
+
+  .article-prose h2 {
+    font-size: 24px;
+  }
+
+}
