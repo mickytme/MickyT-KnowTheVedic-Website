@@ -250,23 +250,6 @@ export default async function ArticlePage({
               {article.description}
             </p>
 
-            {/* ARTICLE INFORMATION */}
-            <div className="text-sm text-[#82715c] mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">
-
-              {article.author && (
-                <span>{article.author}</span>
-              )}
-
-              {article.date && (
-                <span>{article.date}</span>
-              )}
-
-              {article.readingTime && (
-                <span>{article.readingTime}</span>
-              )}
-
-            </div>
-
           </header>
 
           {/* ARTICLE CONTENT */}
