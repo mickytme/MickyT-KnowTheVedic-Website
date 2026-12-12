@@ -6,7 +6,12 @@ import {
   getCategories,
   getArticles,
   isValidLocale,
+  type Locale,
 } from "@/lib/library";
+
+// ==========================================
+// METADATA
+// ==========================================
 
 type Props = {
   params: Promise<{
@@ -14,59 +19,97 @@ type Props = {
   }>;
 };
 
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+
+  if (!isValidLocale(locale)) {
+    return {
+      title: "Knowledge Library",
+    };
+  }
+
+  const metadata = {
+    en: {
+      title: "Knowledge Library | Mickyt",
+      description:
+        "Explore the Vedas, Upanishads, philosophy, ancient Indian literature and knowledge traditions.",
+    },
+    th: {
+      title: "คลังความรู้ | Mickyt",
+      description:
+        "สำรวจพระเวท อุปนิษัท ปรัชญา วรรณกรรมอินเดียโบราณ และระบบองค์ความรู้ดั้งเดิม",
+    },
+  };
+
+  return metadata[locale];
+}
+
+// ==========================================
+// LIBRARY TRANSLATIONS
+// ==========================================
+
 const translations = {
   en: {
     eyebrow: "THE COLLECTION OF ANCIENT KNOWLEDGE",
     title: "Knowledge Library",
     description:
       "Explore the scriptures, philosophies, literature and knowledge systems of ancient India through an organized educational encyclopedia.",
-    collections: "EXPLORE THE COLLECTIONS",
-    collectionTitle: "The Knowledge Collections",
-    collectionsCount: "collections",
+    sectionEyebrow: "EXPLORE THE COLLECTIONS",
+    sectionTitle: "The Knowledge Collections",
+    collection: "collections",
     articles: "articles",
-    read: "Read Article",
-    empty: "Articles are being prepared.",
-    back: "Return Home",
+    explore: "Explore →",
   },
+
   th: {
-    eyebrow: "คลังองค์ความรู้แห่งอินเดียโบราณ",
+    eyebrow: "แหล่งรวบรวมองค์ความรู้โบราณ",
     title: "คลังความรู้",
     description:
-      "สำรวจคัมภีร์ ปรัชญา วรรณกรรม และระบบองค์ความรู้ของอินเดียโบราณผ่านสารานุกรมเพื่อการศึกษา",
-    collections: "สำรวจหมวดหมู่",
-    collectionTitle: "หมวดหมู่องค์ความรู้",
-    collectionsCount: "หมวดหมู่",
+      "สำรวจคัมภีร์ ปรัชญา วรรณกรรม และระบบองค์ความรู้ของอินเดียโบราณ ผ่านสารานุกรมเพื่อการเรียนรู้ที่จัดหมวดหมู่อย่างเป็นระบบ",
+    sectionEyebrow: "สำรวจหมวดหมู่ความรู้",
+    sectionTitle: "หมวดหมู่องค์ความรู้",
+    collection: "หมวดหมู่",
     articles: "บทความ",
-    read: "อ่านบทความ",
-    empty: "กำลังเตรียมบทความ",
-    back: "กลับสู่หน้าหลัก",
+    explore: "สำรวจ →",
   },
 };
 
-export default async function LibraryPage({
-  params,
-}: Props) {
+// ==========================================
+// LIBRARY PAGE
+// ==========================================
+
+export default async function LibraryPage({ params }: Props) {
   const { locale } = await params;
 
+  // Validate language
   if (!isValidLocale(locale)) {
     notFound();
   }
 
-  const t = translations[locale];
-  const categories = getCategories(locale);
+  const currentLocale: Locale = locale;
+
+  // Get localized content
+  const t = translations[currentLocale];
+
+  // Get categories in the selected language
+  const categories = getCategories(currentLocale);
 
   return (
-    <main className="min-h-screen bg-[#f6efdf] text-[#24190f]">
+    <main className="min-h-screen bg-[#f6efdf]">
 
-      {/* HERO */}
+      {/* =====================================
+          HERO
+      ===================================== */}
+
       <section className="bg-[#21170f] text-[#f6efdf] py-24">
+
         <div className="site-container text-center">
 
           <p className="text-[#c6a568] tracking-[.3em] text-xs">
             {t.eyebrow}
           </p>
 
-          <h1 className="text-5xl md:text-8xl mt-7 font-serif">
+          <h1 className="text-6xl md:text-8xl mt-7">
             {t.title}
           </h1>
 
@@ -79,127 +122,109 @@ export default async function LibraryPage({
           </div>
 
         </div>
+
       </section>
 
-      {/* COLLECTIONS */}
+      {/* =====================================
+          KNOWLEDGE COLLECTIONS
+      ===================================== */}
+
       <section className="site-container py-20">
+
+        {/* SECTION HEADING */}
 
         <div className="flex justify-between items-end mb-12">
 
           <div>
+
             <p className="text-[#a47b3c] text-xs tracking-widest">
-              {t.collections}
+              {t.sectionEyebrow}
             </p>
 
             <h2 className="section-title mt-4">
-              {t.collectionTitle}
+              {t.sectionTitle}
             </h2>
+
           </div>
 
           <p className="text-sm text-[#82715c] hidden md:block">
-            {categories.length} {t.collectionsCount}
+            {categories.length} {t.collection}
           </p>
 
         </div>
 
+        {/* CATEGORY GRID */}
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           {categories.map((category) => {
+
+            // Get articles for the current language
             const articles = getArticles(
               category.slug,
-              locale
+              currentLocale
             );
 
             return (
-              <div
+
+              <Link
                 key={category.slug}
-                id={category.slug}
-                className="knowledge-card p-8 text-[#24190f]"
+                href={`/${currentLocale}/library/${category.slug}`}
+                className="knowledge-card p-8 no-underline text-[#24190f]"
               >
 
-                <p className="text-[#a47b3c] text-xs tracking-widest">
-                  COLLECTION {category.number}
-                </p>
+                {/* CATEGORY NUMBER */}
 
-                <h3 className="text-3xl font-serif mt-4">
+                <div className="text-xs tracking-widest text-[#a47b3c]">
+                  {category.number}
+                </div>
+
+                {/* CATEGORY TITLE */}
+
+                <h3 className="text-3xl mt-5">
                   {category.title}
                 </h3>
+
+                {/* SANSKRIT */}
 
                 <p className="text-[#a47b3c] mt-2">
                   {category.sanskrit}
                 </p>
 
+                {/* DECORATIVE LINE */}
+
                 <div className="gold-line w-16 my-5" />
+
+                {/* DESCRIPTION */}
 
                 <p className="text-[#82715c] text-sm leading-7">
                   {category.description}
                 </p>
 
+                {/* ARTICLE COUNT */}
+
                 <div className="mt-7 flex justify-between items-center text-sm">
+
                   <span className="text-[#a47b3c]">
                     {articles.length} {t.articles}
                   </span>
+
+                  <span className="text-[#493020]">
+                    {t.explore}
+                  </span>
+
                 </div>
 
-                {/* ARTICLE LIST */}
-                {articles.length > 0 ? (
-                  <div className="mt-6 border-t border-[#a47b3c]/30 pt-5 space-y-4">
+              </Link>
 
-                    {articles.map((article) => (
-                      <Link
-                        key={article.slug}
-                        href={`/${locale}/library/${category.slug}/${article.slug}`}
-                        className="group block no-underline"
-                      >
-
-                        <div className="flex justify-between items-center gap-3">
-
-                          <span className="text-[#493020] group-hover:text-[#a47b3c] transition-colors font-medium">
-                            {article.title}
-                          </span>
-
-                          <span className="text-[#a47b3c]">
-                            →
-                          </span>
-
-                        </div>
-
-                        {article.description && (
-                          <p className="text-[#82715c] text-xs leading-6 mt-2">
-                            {article.description}
-                          </p>
-                        )}
-
-                        <span className="text-[#a47b3c] text-xs mt-2 inline-block">
-                          {t.read}
-                        </span>
-
-                      </Link>
-                    ))}
-
-                  </div>
-                ) : (
-                  <p className="mt-6 pt-5 border-t border-[#a47b3c]/30 text-sm text-[#82715c]">
-                    {t.empty}
-                  </p>
-                )}
-
-              </div>
             );
+
           })}
 
         </div>
 
-        <div className="text-center mt-16">
-          <Link
-            href={`/${locale}`}
-            className="vedic-button inline-block"
-          >
-            ← {t.back}
-          </Link>
-        </div>
-
       </section>
+
     </main>
   );
 }
