@@ -6,6 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
+import ArticleShare from "@/components/ArticleShare";
+
 import {
   getAllArticles,
   getArticle,
@@ -172,6 +174,10 @@ export default async function ArticlePage({
     notFound();
   }
 
+  // ========================================
+  // TRANSLATIONS
+  // ========================================
+
   const labels = {
     en: {
       library: "Knowledge Library",
@@ -183,6 +189,7 @@ export default async function ArticlePage({
       source: "Source",
       back: "Return to collection",
     },
+
     th: {
       library: "คลังความรู้",
       references: "เอกสารอ้างอิง",
@@ -197,10 +204,17 @@ export default async function ArticlePage({
 
   const t = labels[locale];
 
+  // ========================================
+  // RENDER
+  // ========================================
+
   return (
     <main className="manuscript-shell">
 
-      {/* BREADCRUMB */}
+      {/* ==================================
+          BREADCRUMB
+      ================================== */}
+
       <div className="manuscript-breadcrumb">
 
         <Link href={`/${locale}/library`}>
@@ -217,17 +231,39 @@ export default async function ArticlePage({
 
       </div>
 
-      {/* ANCIENT MANUSCRIPT */}
+      {/* ==================================
+          ARTICLE TOOLBAR
+          OUTSIDE THE MANUSCRIPT
+      ================================== */}
+
+      <div className="manuscript-toolbar">
+
+        <ArticleShare
+          title={article.title}
+          description={article.description}
+          locale={locale}
+        />
+
+      </div>
+
+      {/* ==================================
+          ANCIENT MANUSCRIPT
+      ================================== */}
+
       <article className="manuscript-page">
 
         <div className="manuscript-inner">
 
           {/* DECORATIVE TOP */}
+
           <div className="manuscript-top-bottom-ornament">
             &nbsp; ॐ &nbsp;
           </div>
 
-          {/* ARTICLE HEADER */}
+          {/* ==================================
+              ARTICLE HEADER
+          ================================== */}
+
           <header className="manuscript-header">
 
             <p className="manuscript-sanskrit">
@@ -252,7 +288,10 @@ export default async function ArticlePage({
 
           </header>
 
-          {/* ARTICLE CONTENT */}
+          {/* ==================================
+              ARTICLE CONTENT
+          ================================== */}
+
           <div className="article-prose">
 
             <MDXRemote
@@ -262,7 +301,10 @@ export default async function ArticlePage({
 
           </div>
 
-          {/* TEXTUAL REFERENCES */}
+          {/* ==================================
+              TEXTUAL REFERENCES
+          ================================== */}
+
           <section className="manuscript-references">
 
             <div className="manuscript-section-ornament">
@@ -295,22 +337,24 @@ export default async function ArticlePage({
 
           </section>
 
-          {/* FOOTER */}
+          {/* ==================================
+              FOOTER
+          ================================== */}
+
           <footer className="manuscript-footer">
 
             <span>
               {t.source}: {article.sourceType}
             </span>
 
-            <Link
-              href={`/${locale}/library`}
-            >
+            <Link href={`/${locale}/library`}>
               ← {t.back}
             </Link>
 
           </footer>
 
           {/* DECORATIVE BOTTOM */}
+
           <div className="manuscript-top-bottom-ornament">
             &nbsp; ॐ &nbsp;
           </div>
