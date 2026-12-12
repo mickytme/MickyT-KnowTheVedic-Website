@@ -1,152 +1,148 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import {
-  categories,
-  getCategory,
   getArticles,
+  getCategory,
+  isValidLocale,
 } from "@/lib/library";
 
-export function generateStaticParams() {
-  return categories.map((category) => ({
-    category: category.slug,
-  }));
-}
+type Props = {
+  params: Promise<{
+    locale: string;
+    category: string;
+  }>;
+};
 
 export default async function CategoryPage({
   params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
-  const { category: slug } = await params;
+}: Props) {
+  const { locale, category: categorySlug } =
+    await params;
 
-  const category = getCategory(slug);
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
 
-  if (!category) notFound();
+  const category = getCategory(
+    categorySlug,
+    locale
+  );
 
-  const articles = getArticles(slug);
+  if (!category) {
+    notFound();
+  }
+
+  const articles = getArticles(
+    categorySlug,
+    locale
+  );
+
+  const t = {
+    en: {
+      eyebrow: "EXPLORE THE COLLECTION",
+      articles: "Articles in this collection",
+      empty: "No articles are available yet.",
+      read: "Read Article",
+      back: "Back to Knowledge Library",
+    },
+    th: {
+      eyebrow: "สำรวจหมวดหมู่",
+      articles: "บทความในหมวดหมู่นี้",
+      empty: "ยังไม่มีบทความในหมวดหมู่นี้",
+      read: "อ่านบทความ",
+      back: "กลับสู่คลังความรู้",
+    },
+  }[locale];
 
   return (
-    <main className="min-h-screen bg-[#f6efdf]">
+    <main className="min-h-screen bg-[#f6efdf] text-[#24190f]">
 
-      {/* CATEGORY HEADER */}
-      <section className="bg-[#21170f] text-[#f6efdf] py-20">
-        <div className="site-container">
+      <section className="bg-[#21170f] text-[#f6efdf] py-24">
+        <div className="site-container text-center">
 
-          <Link
-            href="/library"
-            className="text-[#c6a568] text-sm"
-          >
-            ← Knowledge Library
-          </Link>
+          <p className="text-[#c6a568] text-xs tracking-[.3em]">
+            {t.eyebrow}
+          </p>
 
-          <h1 className="text-6xl md:text-7xl mt-3">
+          <h1 className="text-5xl md:text-7xl font-serif mt-7">
             {category.title}
           </h1>
 
-          <p className="text-[#c6a568] text-xl mt-1">
+          <p className="text-[#c6a568] mt-4">
             {category.sanskrit}
           </p>
 
-          <p className="max-w-2xl text-[#d4c3a1] leading-8 mt-6">
+          <p className="max-w-2xl mx-auto text-[#d4c3a1] leading-8 mt-7">
             {category.description}
           </p>
+
+          <div className="text-[#c6a568] text-4xl mt-10">
+            ❈
+          </div>
 
         </div>
       </section>
 
-      {/* ARTICLE COLLECTION */}
       <section className="site-container py-20">
 
-        <p className="text-[#a47b3c] text-xs tracking-widest">
-          THE COLLECTION
-        </p>
-
-        <h2 className="section-title mt-4 mb-10">
-          Explore the Articles
+        <h2 className="section-title mb-10">
+          {t.articles}
         </h2>
 
-        {/* EMPTY STATE */}
-        {articles.length === 0 ? (
-
-          <div className="border border-[#dfcfad] p-12 text-center">
-
-            <div className="text-4xl text-[#a47b3c]">
-              ॐ
-            </div>
-
-            <h3 className="text-3xl mt-5">
-              Knowledge is being prepared
-            </h3>
-
-            <p className="text-[#82715c] mt-4">
-              New educational articles will be added to
-              this collection.
-            </p>
-
-          </div>
-
-        ) : (
-
-          /* ARTICLE GRID */
-          <div className="grid md:grid-cols-2 gap-6">
+        {articles.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {articles.map((article) => (
-
               <Link
                 key={article.slug}
-                href={`/library/${slug}/${article.slug}`}
-                className="knowledge-card overflow-hidden no-underline text-[#24190f] group"
+                href={`/${locale}/library/${categorySlug}/${article.slug}`}
+                className="knowledge-card p-8 no-underline text-[#24190f]"
               >
 
-                {/* ARTICLE COVER IMAGE */}
                 {article.image && (
-                  <div className="relative w-full aspect-[16/9] overflow-hidden">
-
-                    <Image
-                      src={article.image}
-                      alt={article.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-
-                  </div>
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className="w-full aspect-video object-cover mb-6"
+                  />
                 )}
 
-                {/* ARTICLE INFORMATION */}
-                <div className="p-8">
+                <h3 className="text-2xl font-serif">
+                  {article.title}
+                </h3>
 
-                  <p className="text-[#a47b3c] text-xs">
-                    {article.readingTime} read
-                  </p>
+                <div className="gold-line w-16 my-5" />
 
-                  <h3 className="text-3xl mt-4">
-                    {article.title}
-                  </h3>
+                <p className="text-[#82715c] text-sm leading-7">
+                  {article.description}
+                </p>
 
-                  <p className="text-[#82715c] text-sm leading-7 mt-4">
-                    {article.description}
-                  </p>
-
-                  <div className="text-[#a47b3c] text-sm mt-7">
-                    Read article →
-                  </div>
-
+                <div className="mt-7 text-[#a47b3c] text-sm">
+                  {t.read} →
                 </div>
 
               </Link>
-
             ))}
 
           </div>
-
+        ) : (
+          <p className="text-[#82715c]">
+            {t.empty}
+          </p>
         )}
 
-      </section>
+        <div className="mt-14 text-center">
+          <Link
+            href={`/${locale}/library`}
+            className="vedic-button inline-block"
+          >
+            ← {t.back}
+          </Link>
+        </div>
 
+      </section>
     </main>
   );
 }

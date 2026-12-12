@@ -1,29 +1,72 @@
 
+import type { Metadata } from "next";
+import type { ComponentProps } from "react";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+
 import {
   getAllArticles,
   getArticle,
   getCategory,
+  isValidLocale,
 } from "@/lib/library";
 
+// ==========================================
+// TYPES
+// ==========================================
+
+type Props = {
+  params: Promise<{
+    locale: string;
+    category: string;
+    slug: string;
+  }>;
+};
+
+// ==========================================
+// STATIC PARAMETERS
+// ==========================================
+
 export function generateStaticParams() {
-  return getAllArticles().map((article) => ({
-    category: article.category,
-    slug: article.slug,
-  }));
+  return ["en", "th"].flatMap((locale) =>
+    getAllArticles(locale as "en" | "th").map(
+      (article) => ({
+        locale,
+        category: article.category,
+        slug: article.slug,
+      })
+    )
+  );
 }
+
+// ==========================================
+// METADATA
+// ==========================================
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ category: string; slug: string }>;
-}) {
-  const { category, slug } = await params;
-  const article = getArticle(category, slug);
+}: Props): Promise<Metadata> {
+  const {
+    locale,
+    category: categorySlug,
+    slug,
+  } = await params;
 
-  if (!article) return {};
+  if (!isValidLocale(locale)) {
+    return {};
+  }
+
+  const article = getArticle(
+    categorySlug,
+    slug,
+    locale
+  );
+
+  if (!article) {
+    return {};
+  }
 
   return {
     title: article.title,
@@ -31,46 +74,53 @@ export async function generateMetadata({
   };
 }
 
+// ==========================================
+// MDX COMPONENTS
+// ==========================================
+
 const components = {
-  h1: (props: React.ComponentProps<"h1">) => (
+  h1: (props: ComponentProps<"h1">) => (
     <h1 {...props} />
   ),
 
-  h2: (props: React.ComponentProps<"h2">) => (
+  h2: (props: ComponentProps<"h2">) => (
     <h2 {...props} />
   ),
 
-  h3: (props: React.ComponentProps<"h3">) => (
+  h3: (props: ComponentProps<"h3">) => (
     <h3 {...props} />
   ),
 
-  p: (props: React.ComponentProps<"p">) => (
+  p: (props: ComponentProps<"p">) => (
     <p {...props} />
   ),
 
-  blockquote: (props: React.ComponentProps<"blockquote">) => (
-    <blockquote {...props} />
-  ),
+  blockquote: (
+    props: ComponentProps<"blockquote">
+  ) => <blockquote {...props} />,
 
-  ul: (props: React.ComponentProps<"ul">) => (
+  ul: (props: ComponentProps<"ul">) => (
     <ul {...props} />
   ),
 
-  ol: (props: React.ComponentProps<"ol">) => (
+  ol: (props: ComponentProps<"ol">) => (
     <ol {...props} />
   ),
 
-  // MARKDOWN IMAGE RENDERER
   img: ({
     src,
     alt,
-  }: React.ComponentProps<"img">) => {
-    if (typeof src !== "string" || !src.trim()) {
+  }: ComponentProps<"img">) => {
+    if (
+      typeof src !== "string" ||
+      !src.trim()
+    ) {
       return null;
     }
 
     return (
       <figure className="article-figure">
+
         <img
           src={src}
           alt={alt || ""}
@@ -84,37 +134,87 @@ const components = {
             {alt}
           </figcaption>
         )}
+
       </figure>
     );
   },
 };
 
+// ==========================================
+// ARTICLE PAGE
+// ==========================================
+
 export default async function ArticlePage({
   params,
-}: {
-  params: Promise<{ category: string; slug: string }>;
-}) {
-  const { category: categorySlug, slug } = await params;
+}: Props) {
+  const {
+    locale,
+    category: categorySlug,
+    slug,
+  } = await params;
 
-  const article = getArticle(categorySlug, slug);
-  const category = getCategory(categorySlug);
+  if (!isValidLocale(locale)) {
+    notFound();
+  }
 
-  if (!article || !category) notFound();
+  const article = getArticle(
+    categorySlug,
+    slug,
+    locale
+  );
+
+  const category = getCategory(
+    categorySlug,
+    locale
+  );
+
+  if (!article || !category) {
+    notFound();
+  }
+
+  const labels = {
+    en: {
+      library: "Knowledge Library",
+      references: "Textual References",
+      referenceDescription:
+        "Sources and further reading for this article.",
+      referenceEmpty:
+        "References are being prepared.",
+      source: "Source",
+      back: "Return to collection",
+    },
+    th: {
+      library: "คลังความรู้",
+      references: "เอกสารอ้างอิง",
+      referenceDescription:
+        "แหล่งข้อมูลและเอกสารเพิ่มเติมสำหรับบทความนี้",
+      referenceEmpty:
+        "กำลังจัดเตรียมเอกสารอ้างอิง",
+      source: "แหล่งที่มา",
+      back: "กลับสู่หมวดหมู่",
+    },
+  };
+
+  const t = labels[locale];
 
   return (
     <main className="manuscript-shell">
 
       {/* BREADCRUMB */}
       <div className="manuscript-breadcrumb">
-        <Link href="/library">
-          Knowledge Library
+
+        <Link href={`/${locale}/library`}>
+          {t.library}
         </Link>
 
         <span>✦</span>
 
-        <Link href={`/library/${categorySlug}`}>
+        <Link
+          href={`/${locale}/library/${categorySlug}`}
+        >
           {category.title}
         </Link>
+
       </div>
 
       {/* ANCIENT MANUSCRIPT */}
@@ -150,14 +250,33 @@ export default async function ArticlePage({
               {article.description}
             </p>
 
+            {/* ARTICLE INFORMATION */}
+            <div className="text-sm text-[#82715c] mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">
+
+              {article.author && (
+                <span>{article.author}</span>
+              )}
+
+              {article.date && (
+                <span>{article.date}</span>
+              )}
+
+              {article.readingTime && (
+                <span>{article.readingTime}</span>
+              )}
+
+            </div>
+
           </header>
 
           {/* ARTICLE CONTENT */}
           <div className="article-prose">
+
             <MDXRemote
               source={article.content}
               components={components}
             />
+
           </div>
 
           {/* TEXTUAL REFERENCES */}
@@ -168,24 +287,26 @@ export default async function ArticlePage({
             </div>
 
             <h2>
-              Textual References
+              {t.references}
             </h2>
 
             <p className="references-description">
-              Sources and further reading for this article.
+              {t.referenceDescription}
             </p>
 
             {article.references.length > 0 ? (
               <ol>
-                {article.references.map((reference) => (
-                  <li key={reference}>
-                    {reference}
-                  </li>
-                ))}
+                {article.references.map(
+                  (reference) => (
+                    <li key={reference}>
+                      {reference}
+                    </li>
+                  )
+                )}
               </ol>
             ) : (
               <p>
-                References are being prepared.
+                {t.referenceEmpty}
               </p>
             )}
 
@@ -195,11 +316,13 @@ export default async function ArticlePage({
           <footer className="manuscript-footer">
 
             <span>
-              Source: {article.sourceType}
+              {t.source}: {article.sourceType}
             </span>
 
-            <Link href={`/library/${categorySlug}`}>
-              ← Return to collection
+            <Link
+              href={`/${locale}/library`}
+            >
+              ← {t.back}
             </Link>
 
           </footer>

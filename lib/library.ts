@@ -3,11 +3,19 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
+export type Locale = "en" | "th";
+
 const CONTENT_DIR = path.join(
   process.cwd(),
   "content",
   "library"
 );
+
+const SUPPORTED_LOCALES: Locale[] = ["en", "th"];
 
 // ==========================================
 // TYPES
@@ -24,6 +32,7 @@ export type Category = {
 export type Article = {
   slug: string;
   category: string;
+  locale: Locale;
   title: string;
   description: string;
   date: string;
@@ -37,184 +46,312 @@ export type Article = {
 };
 
 // ==========================================
+// CATEGORY TRANSLATIONS
+// ==========================================
+
+const categoryTranslations: Record<
+  Locale,
+  Record<
+    string,
+    Pick<Category, "title" | "description">
+  >
+> = {
+  en: {
+    "vedic-samhitas": {
+      title: "Vedic Samhitas",
+      description:
+        "Explore the four Vedas, their hymns, structure, traditions and teachings.",
+    },
+    brahmanas: {
+      title: "Brahmanas",
+      description:
+        "Discover the ritual explanations and theological literature associated with the Vedas.",
+    },
+    aranyakas: {
+      title: "Aranyakas",
+      description:
+        "Explore contemplative teachings and symbolic interpretations of Vedic ritual.",
+    },
+    upanishads: {
+      title: "Upanishads",
+      description:
+        "Study Brahman, Atman, consciousness, knowledge and liberation.",
+    },
+    vedangas: {
+      title: "Vedangas",
+      description:
+        "Explore the six disciplines supporting Vedic study and preservation.",
+    },
+    upavedas: {
+      title: "Upavedas",
+      description:
+        "Discover traditional classifications of applied knowledge.",
+    },
+    itihasas: {
+      title: "Itihasas",
+      description:
+        "Explore the Ramayana, Mahabharata and Bhagavad Gita.",
+    },
+    puranas: {
+      title: "Puranas",
+      description:
+        "Explore Puranic literature, cosmology, genealogies and sacred narratives.",
+    },
+    darshanas: {
+      title: "Darshanas",
+      description:
+        "Study the six classical schools of Indian philosophy.",
+    },
+    "dharma-sutras": {
+      title: "Dharma and Sutra Literature",
+      description:
+        "Explore Dharma traditions, Sutras, social thought and classical texts.",
+    },
+    "knowledge-systems": {
+      title: "Traditional Knowledge Systems",
+      description:
+        "Explore astronomy, mathematics, Ayurveda, linguistics and architecture.",
+    },
+    "history-civilizations": {
+      title: "History and Civilizations",
+      description:
+        "Explore Sanskrit, archaeology, chronology and ancient Indian civilizations.",
+    },
+  },
+
+  th: {
+    "vedic-samhitas": {
+      title: "คัมภีร์พระเวท",
+      description:
+        "สำรวจพระเวททั้งสี่ บทสวด โครงสร้าง ประเพณี และคำสอน",
+    },
+    brahmanas: {
+      title: "คัมภีร์พราหมณะ",
+      description:
+        "ศึกษาคำอธิบายเกี่ยวกับพิธีกรรมและแนวคิดทางเทววิทยาในคัมภีร์พระเวท",
+    },
+    aranyakas: {
+      title: "คัมภีร์อารัณยกะ",
+      description:
+        "สำรวจคำสอนเพื่อการใคร่ครวญและความหมายเชิงสัญลักษณ์ของพิธีกรรมพระเวท",
+    },
+    upanishads: {
+      title: "อุปนิษัท",
+      description:
+        "ศึกษาพรหมัน อาตมัน จิตสำนึก ความรู้ และความหลุดพ้น",
+    },
+    vedangas: {
+      title: "เวทางคะ",
+      description:
+        "สำรวจศาสตร์ทั้งหกที่สนับสนุนการศึกษาและการรักษาคัมภีร์พระเวท",
+    },
+    upavedas: {
+      title: "อุปเวท",
+      description:
+        "ศึกษาการจำแนกองค์ความรู้ประยุกต์ตามประเพณีอินเดียโบราณ",
+    },
+    itihasas: {
+      title: "อิติหาสะ",
+      description:
+        "สำรวจรามายณะ มหาภารตะ และภควัทคีตา",
+    },
+    puranas: {
+      title: "ปุราณะ",
+      description:
+        "ศึกษาวรรณกรรมปุราณะ จักรวาลวิทยา วงศ์ตระกูล และเรื่องเล่าศักดิ์สิทธิ์",
+    },
+    darshanas: {
+      title: "ทัศนะปรัชญา",
+      description:
+        "ศึกษาสำนักปรัชญาอินเดียคลาสสิกทั้งหก",
+    },
+    "dharma-sutras": {
+      title: "ธรรมศาสตร์และคัมภีร์สูตร",
+      description:
+        "สำรวจแนวคิดธรรมะ คัมภีร์สูตร และความคิดทางสังคมในอินเดียโบราณ",
+    },
+    "knowledge-systems": {
+      title: "ระบบองค์ความรู้ดั้งเดิม",
+      description:
+        "ศึกษาดาราศาสตร์ คณิตศาสตร์ อายุรเวท ภาษาศาสตร์ และสถาปัตยกรรม",
+    },
+    "history-civilizations": {
+      title: "ประวัติศาสตร์และอารยธรรม",
+      description:
+        "สำรวจภาษาสันสกฤต โบราณคดี ลำดับเวลา และอารยธรรมอินเดียโบราณ",
+    },
+  },
+};
+
+// ==========================================
 // CATEGORIES
 // ==========================================
 
-export const categories: Category[] = [
+const categoryDefinitions = [
   {
     slug: "vedic-samhitas",
     number: "01",
-    title: "Vedic Samhitas",
     sanskrit: "वेद संहिता",
-    description:
-      "Explore the four Vedas, their hymns, structure, traditions and teachings.",
   },
   {
     slug: "brahmanas",
     number: "02",
-    title: "Brahmanas",
     sanskrit: "ब्राह्मण",
-    description:
-      "Discover the ritual explanations and theological literature associated with the Vedas.",
   },
   {
     slug: "aranyakas",
     number: "03",
-    title: "Aranyakas",
     sanskrit: "आरण्यक",
-    description:
-      "Explore contemplative teachings and symbolic interpretations of Vedic ritual.",
   },
   {
     slug: "upanishads",
     number: "04",
-    title: "Upanishads",
     sanskrit: "उपनिषद्",
-    description:
-      "Study Brahman, Atman, consciousness, knowledge and liberation.",
   },
   {
     slug: "vedangas",
     number: "05",
-    title: "Vedangas",
     sanskrit: "वेदाङ्ग",
-    description:
-      "Explore the six disciplines supporting Vedic study and preservation.",
   },
   {
     slug: "upavedas",
     number: "06",
-    title: "Upavedas",
     sanskrit: "उपवेद",
-    description:
-      "Discover traditional classifications of applied knowledge.",
   },
   {
     slug: "itihasas",
     number: "07",
-    title: "Itihasas",
     sanskrit: "इतिहास",
-    description:
-      "Explore the Ramayana, Mahabharata and Bhagavad Gita.",
   },
   {
     slug: "puranas",
     number: "08",
-    title: "Puranas",
     sanskrit: "पुराण",
-    description:
-      "Explore Puranic literature, cosmology, genealogies and sacred narratives.",
   },
   {
     slug: "darshanas",
     number: "09",
-    title: "Darshanas",
     sanskrit: "दर्शन",
-    description:
-      "Study the six classical schools of Indian philosophy.",
   },
   {
     slug: "dharma-sutras",
     number: "10",
-    title: "Dharma and Sutra Literature",
     sanskrit: "धर्मशास्त्र",
-    description:
-      "Explore Dharma traditions, Sutras, social thought and classical texts.",
   },
   {
     slug: "knowledge-systems",
     number: "11",
-    title: "Traditional Knowledge Systems",
     sanskrit: "विद्या",
-    description:
-      "Explore astronomy, mathematics, Ayurveda, linguistics and architecture.",
   },
   {
     slug: "history-civilizations",
     number: "12",
-    title: "History and Civilizations",
     sanskrit: "इतिहास एवं संस्कृति",
-    description:
-      "Explore Sanskrit, archaeology, chronology and ancient Indian civilizations.",
   },
 ];
 
-// ==========================================
-// CATEGORY FUNCTIONS
-// ==========================================
-
-export function getCategory(slug: string) {
-  return categories.find(
-    (item) => item.slug === slug
+export function isValidLocale(
+  locale: string
+): locale is Locale {
+  return SUPPORTED_LOCALES.includes(
+    locale as Locale
   );
 }
 
-function getCategoryDirectory(slug: string) {
-  return path.join(CONTENT_DIR, slug);
+// ==========================================
+// GET CATEGORIES
+// ==========================================
+
+export function getCategories(
+  locale: Locale = "en"
+): Category[] {
+  return categoryDefinitions.map((category) => {
+    const translation =
+      categoryTranslations[locale][category.slug];
+
+    return {
+      ...category,
+      title: translation.title,
+      description: translation.description,
+    };
+  });
+}
+
+export function getCategory(
+  slug: string,
+  locale: Locale = "en"
+): Category | undefined {
+  return getCategories(locale).find(
+    (category) => category.slug === slug
+  );
 }
 
 // ==========================================
-// ARTICLE FUNCTIONS
+// CONTENT DIRECTORY
+// ==========================================
+
+function getCategoryDirectory(
+  categorySlug: string,
+  locale: Locale
+) {
+  return path.join(
+    CONTENT_DIR,
+    locale,
+    categorySlug
+  );
+}
+
+// ==========================================
+// ARTICLE READER
 // ==========================================
 
 export function getArticles(
-  categorySlug: string
+  categorySlug: string,
+  locale: Locale = "en"
 ): Article[] {
-  const directory = getCategoryDirectory(categorySlug);
-
-  // Check whether the category directory exists
-  if (!fs.existsSync(directory)) {
-    console.warn(
-      `[Library] Category directory not found: ${directory}`
-    );
-
+  if (!isValidLocale(locale)) {
     return [];
   }
 
-  // Find all MDX files
+  if (!getCategory(categorySlug, locale)) {
+    return [];
+  }
+
+  const directory = getCategoryDirectory(
+    categorySlug,
+    locale
+  );
+
+  if (!fs.existsSync(directory)) {
+    return [];
+  }
+
   const files = fs
     .readdirSync(directory)
     .filter((file) => file.endsWith(".mdx"));
 
-  // Parse each MDX article
   const articles: Article[] = files.map((file) => {
     const filePath = path.join(directory, file);
 
-    // Read file content
     const raw = fs.readFileSync(filePath, "utf8");
 
-    // Remove UTF-8 BOM and leading whitespace
     const normalizedRaw = raw
       .replace(/^\uFEFF/, "")
       .trimStart();
 
-    // Parse frontmatter
     const { data, content } = matter(normalizedRaw);
 
-    // Validate article title
     const title =
       typeof data.title === "string"
         ? data.title.trim()
         : "";
 
     if (!title) {
-      console.error(
-        "[Library] Frontmatter parsing failed:",
-        {
-          filePath,
-          rawStart: JSON.stringify(
-            raw.slice(0, 100)
-          ),
-          parsedData: data,
-        }
-      );
-
       throw new Error(
-        `[Library] Missing or invalid title in MDX file: ${filePath}`
+        `[Library] Missing title in ${filePath}`
       );
     }
 
-    // Normalize metadata
     const description =
       typeof data.description === "string"
         ? data.description.trim()
@@ -235,14 +372,12 @@ export function getArticles(
         ? data.readingTime
         : "5 min";
 
-    // Normalize image path
     const image =
       typeof data.image === "string" &&
       data.image.trim()
         ? data.image.trim()
         : undefined;
 
-    // Normalize tags
     const tags = Array.isArray(data.tags)
       ? data.tags.filter(
           (tag: unknown): tag is string =>
@@ -250,10 +385,7 @@ export function getArticles(
         )
       : [];
 
-    // Normalize references
-    const references = Array.isArray(
-      data.references
-    )
+    const references = Array.isArray(data.references)
       ? data.references.filter(
           (reference: unknown): reference is string =>
             typeof reference === "string"
@@ -265,10 +397,10 @@ export function getArticles(
         ? data.sourceType
         : "Research and editorial";
 
-    // Return complete article data
     return {
       slug: file.replace(/\.mdx$/, ""),
       category: categorySlug,
+      locale,
       title,
       description,
       date,
@@ -282,31 +414,33 @@ export function getArticles(
     };
   });
 
-  // Sort articles alphabetically by title
   return articles.sort((a, b) =>
-    a.title.localeCompare(b.title)
+    a.title.localeCompare(b.title, locale)
   );
 }
 
 // ==========================================
-// SINGLE ARTICLE
+// GET SINGLE ARTICLE
 // ==========================================
 
 export function getArticle(
   categorySlug: string,
-  articleSlug: string
-) {
-  return getArticles(categorySlug).find(
+  articleSlug: string,
+  locale: Locale = "en"
+): Article | undefined {
+  return getArticles(categorySlug, locale).find(
     (article) => article.slug === articleSlug
   );
 }
 
 // ==========================================
-// ALL ARTICLES
+// GET ALL ARTICLES
 // ==========================================
 
-export function getAllArticles(): Article[] {
-  return categories.flatMap((category) =>
-    getArticles(category.slug)
+export function getAllArticles(
+  locale: Locale = "en"
+): Article[] {
+  return getCategories(locale).flatMap((category) =>
+    getArticles(category.slug, locale)
   );
 }
