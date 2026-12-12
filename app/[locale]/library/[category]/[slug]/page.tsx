@@ -93,6 +93,10 @@ const components = {
     <h3 {...props} />
   ),
 
+  h4: (props: ComponentProps<"h4">) => (
+    <h4 {...props} />
+  ),
+
   p: (props: ComponentProps<"p">) => (
     <p {...props} />
   ),
@@ -122,7 +126,6 @@ const components = {
 
     return (
       <figure className="article-figure">
-
         <img
           src={src}
           alt={alt || ""}
@@ -136,7 +139,6 @@ const components = {
             {alt}
           </figcaption>
         )}
-
       </figure>
     );
   },
@@ -233,7 +235,6 @@ export default async function ArticlePage({
 
       {/* ==================================
           ARTICLE TOOLBAR
-          OUTSIDE THE MANUSCRIPT
       ================================== */}
 
       <div className="manuscript-toolbar">

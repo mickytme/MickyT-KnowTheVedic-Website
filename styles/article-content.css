@@ -30,7 +30,7 @@
   color: #493a29;
 }
 
-/* Subtle manuscript drop cap */
+/* Manuscript drop cap */
 
 .article-prose > p:first-of-type::first-letter {
   float: left;
@@ -57,168 +57,244 @@
   line-height: 1.2;
 }
 
-/* Article title */
-
 .article-prose h1 {
   margin: 55px 0 25px;
   font-size: 38px;
 }
 
 /* =========================================
-   MAJOR SECTION HEADINGS
-   ANCIENT VEDIC MANUSCRIPT STYLE
+   H2 SECTION BADGES
+   TORN AGED VEDIC PARCHMENT
 ========================================= */
 
 .article-prose h2 {
-  display: table;
   position: relative;
+  isolation: isolate;
+
+  display: table;
 
   width: fit-content;
-  max-width: 100%;
+  max-width: 95%;
 
-  margin: 80px auto 38px;
-  padding: 14px 32px;
+  margin: 85px auto 45px;
+  padding: 25px 48px;
 
-  text-align: center;
+  color: #392716;
 
   font-family: var(--font-heading);
   font-size: 27px;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.5;
 
-  /* Warm parchment lettering */
-  color: #f4e5c5;
+  text-align: center;
 
-  /* Weathered ochre and ancient earth pigments */
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 235, 190, 0.15),
-      transparent 35%,
-      rgba(65, 39, 19, 0.14) 75%,
-      rgba(255, 225, 170, 0.10)
+  /* Aged parchment base */
+
+  background-color: #d6b878;
+
+  background-image:
+
+    /* Dark aged stains */
+
+    radial-gradient(
+      ellipse at 12% 20%,
+      rgba(105, 67, 30, 0.22),
+      transparent 35%
     ),
+
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(105, 65, 26, 0.20),
+      transparent 38%
+    ),
+
+    radial-gradient(
+      ellipse at 48% 90%,
+      rgba(126, 79, 30, 0.15),
+      transparent 25%
+    ),
+
+    /* Faded golden areas */
+
+    radial-gradient(
+      circle at 70% 15%,
+      rgba(255, 244, 204, 0.45),
+      transparent 22%
+    ),
+
+    /* Small paper imperfections */
+
+    radial-gradient(
+      circle at 25% 70%,
+      rgba(81, 49, 19, 0.25) 0 1px,
+      transparent 2px
+    ),
+
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(81, 49, 19, 0.22) 0 1px,
+      transparent 2px
+    ),
+
+    /* Horizontal paper fibers */
+
+    repeating-linear-gradient(
+      8deg,
+      rgba(112, 77, 38, 0.045) 0px,
+      rgba(112, 77, 38, 0.045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+
+    /* Vertical paper fibers */
+
+    repeating-linear-gradient(
+      95deg,
+      rgba(255, 242, 203, 0.08) 0px,
+      rgba(255, 242, 203, 0.08) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+
+    /* Parchment color */
+
     linear-gradient(
       110deg,
-      #80603b 0%,
-      #987448 48%,
-      #775536 100%
+      #c9a35e 0%,
+      #e4ca8d 22%,
+      #d7b979 48%,
+      #e0c487 72%,
+      #c59e59 100%
     );
 
-  border: 1px solid #b08a54;
-  border-radius: 3px;
+  border: 1px solid rgba(139, 99, 47, 0.65);
 
-  /* Aged, embossed appearance */
+  /* Irregular torn-paper silhouette */
+
+  clip-path: polygon(
+    2% 5%,
+    7% 2%,
+    13% 4%,
+    20% 1%,
+    28% 4%,
+    35% 2%,
+    43% 5%,
+    51% 1%,
+    59% 4%,
+    67% 2%,
+    75% 5%,
+    83% 2%,
+    91% 4%,
+    98% 1%,
+    97% 12%,
+    99% 21%,
+    96% 31%,
+    99% 41%,
+    97% 52%,
+    100% 63%,
+    97% 73%,
+    99% 84%,
+    95% 97%,
+    87% 95%,
+    78% 99%,
+    69% 96%,
+    60% 99%,
+    50% 96%,
+    40% 99%,
+    30% 96%,
+    21% 99%,
+    12% 96%,
+    3% 99%,
+    4% 88%,
+    1% 78%,
+    4% 67%,
+    1% 56%,
+    3% 45%,
+    1% 34%,
+    4% 23%,
+    2% 13%
+  );
+
+  transform: rotate(-0.35deg);
+
+  /* Aged paper depth */
+
   box-shadow:
-    inset 0 1px 2px rgba(255, 240, 205, 0.25),
-    inset 0 -3px 6px rgba(55, 35, 18, 0.22),
-    0 4px 10px rgba(65, 43, 23, 0.16);
+    inset 0 3px 8px rgba(255, 244, 207, 0.45),
+    inset 0 -5px 12px rgba(81, 49, 19, 0.24);
+
+  filter:
+    sepia(12%)
+    drop-shadow(2px 4px 5px rgba(55, 35, 17, 0.25));
 }
 
-/* Ancient manuscript double-line frame */
+/* =========================================
+   INNER MANUSCRIPT BORDER
+========================================= */
 
 .article-prose h2::before {
   content: "";
 
   position: absolute;
-  inset: 5px;
+  inset: 10px;
 
-  border: 1px solid rgba(226, 196, 145, 0.48);
-  border-radius: 1px;
+  z-index: -1;
+
+  background: transparent;
+
+  border: 1px solid rgba(105, 69, 32, 0.40);
+
+  clip-path: polygon(
+    2% 5%,
+    20% 2%,
+    40% 4%,
+    60% 2%,
+    80% 4%,
+    98% 2%,
+    97% 50%,
+    99% 96%,
+    75% 98%,
+    50% 96%,
+    25% 99%,
+    2% 96%,
+    4% 50%
+  );
+
+  outline: 1px solid rgba(255, 239, 195, 0.25);
+  outline-offset: 2px;
 
   pointer-events: none;
 }
 
-/* Aged gold ornamental underline */
+/* =========================================
+   REMOVE DECORATIVE CHARACTER
+========================================= */
 
 .article-prose h2::after {
-  content: "";
-
-  position: absolute;
-  left: 50%;
-  bottom: -3px;
-
-  width: 64px;
-  height: 3px;
-
-  background: linear-gradient(
-    90deg,
-    #a47b45,
-    #e0c18a,
-    #a47b45
-  );
-
-  transform: translateX(-50%);
-
-  box-shadow:
-    0 1px 2px rgba(65, 43, 23, 0.25);
+  content: none;
+  display: none;
 }
 
 /* =========================================
-   MAJOR SECTION SEPARATION
-   DECORATIVE VEDIC DIVIDER
+   SECTION SEPARATION
 ========================================= */
-
-/* First section keeps its normal spacing.
-   Subsequent sections receive an ornament. */
 
 .article-prose h2 ~ h2 {
   margin-top: 110px;
 }
 
-/* Decorative divider above subsequent sections */
-
-.article-prose h2 ~ h2 {
-  position: relative;
-}
-
-.article-prose h2 ~ h2 {
-  /* Reserve space for the ornament */
-  margin-top: 125px;
-}
-
-/* Gold ornamental separator */
-
-.article-prose h2 ~ h2 {
-  isolation: isolate;
-}
-
-.article-prose h2 ~ h2::marker {
-  content: none;
-}
-
-/* Use an additional background ornament
-   without replacing the heading frame. */
-
-.article-prose h2 ~ h2 {
-  background-image:
-    linear-gradient(
-      135deg,
-      rgba(255, 235, 190, 0.15),
-      transparent 35%,
-      rgba(65, 39, 19, 0.14) 75%,
-      rgba(255, 225, 170, 0.10)
-    ),
-    linear-gradient(
-      110deg,
-      #80603b 0%,
-      #987448 48%,
-      #775536 100%
-    );
-}
-
 /* =========================================
-   SUBSECTIONS
+   H3 SUBSECTIONS
 ========================================= */
 
 .article-prose h3 {
   margin: 40px 0 16px;
+
   font-size: 25px;
   color: #70502f;
+
   text-align: left;
 }
-
-/* Compact reference directly beneath a subsection heading */
 
 .article-prose h3 + p {
   margin-top: -8px;
@@ -232,18 +308,18 @@
 }
 
 /* =========================================
-   MINOR HEADINGS — MANDALAS AND SAMHITAS
+   H4 MINOR HEADINGS
 ========================================= */
 
 .article-prose h4 {
   margin: 30px 0 4px;
+
   font-size: 20px;
   line-height: 1.3;
+
   color: #80633f;
   text-align: left;
 }
-
-/* Keep each description visually connected to its heading */
 
 .article-prose h4 + p {
   margin-top: 0;
@@ -284,8 +360,6 @@
   color: #a47b3c;
 }
 
-/* Nested lists */
-
 .article-prose li ul,
 .article-prose li ol {
   margin-top: 12px;
@@ -298,11 +372,14 @@
 
 .article-prose blockquote {
   position: relative;
+
   margin: 38px 0;
   padding: 25px 30px;
 
   background: #efe3c9;
+
   border-left: 3px solid #a47b3c;
+
   color: #60472d;
 
   font-family: var(--font-heading);
@@ -326,9 +403,11 @@
 
 .article-prose a {
   color: #946b2f;
+
   text-decoration: underline;
   text-decoration-color: rgba(148, 107, 47, 0.35);
   text-underline-offset: 4px;
+
   transition: color 0.2s ease;
 }
 
@@ -338,7 +417,6 @@
 
 /* =========================================
    HORIZONTAL DIVIDERS
-   ORNAMENTAL SECTION SEPARATION
 ========================================= */
 
 .article-prose hr {
@@ -346,6 +424,7 @@
 
   border: none;
   height: 1px;
+
   margin: 65px auto;
 
   background: linear-gradient(
@@ -363,26 +442,34 @@
 .article-prose table {
   width: 100%;
   margin: 35px 0;
+
   border-collapse: collapse;
 
   font-size: 14px;
   line-height: 1.7;
+
   background: rgba(255, 250, 240, 0.45);
 }
 
 .article-prose th {
   padding: 15px;
+
   background: #e6d4b2;
   color: #493020;
+
   font-weight: 700;
   text-align: left;
+
   border: 1px solid #cdb78d;
 }
 
 .article-prose td {
   padding: 13px 15px;
+
   color: #574735;
+
   border: 1px solid #d8c49e;
+
   vertical-align: top;
 }
 
@@ -396,9 +483,11 @@
 
 .article-prose code {
   padding: 3px 7px;
+
   border-radius: 3px;
 
   background: rgba(90, 65, 36, 0.1);
+
   color: #79522a;
 
   font-family: monospace;
@@ -411,12 +500,15 @@
 
 .article-prose pre {
   overflow-x: auto;
+
   margin: 30px 0;
   padding: 22px;
 
   background: #382a1e;
+
   border: 1px solid #a47b3c;
   border-radius: 4px;
+
   color: #ead8b6;
 
   font-size: 13px;
@@ -425,6 +517,7 @@
 
 .article-prose pre code {
   padding: 0;
+
   background: transparent;
   color: inherit;
 }
@@ -436,29 +529,36 @@
 .article-prose .article-figure {
   width: 100%;
   max-width: 680px;
+
   margin: 40px auto;
+
   text-align: center;
 }
 
 .article-prose img,
 .article-prose .article-image {
   display: block;
+
   width: 100%;
   max-width: 100%;
   height: auto;
+
   margin: 0 auto;
 
   object-fit: cover;
+
   border: 1px solid #cdb78d;
   border-radius: 3px;
 
-  box-shadow: 0 5px 18px rgba(59, 39, 20, 0.12);
+  box-shadow:
+    0 5px 18px rgba(59, 39, 20, 0.12);
 }
 
 .article-prose .article-image-caption {
   margin-top: 12px;
 
   color: #80633f;
+
   font-family: var(--font-heading);
   font-size: 13px;
   font-style: italic;
@@ -474,16 +574,21 @@
   padding: 30px;
 
   background: #efe3c9;
+
   border: 1px solid #cdb78d;
+
   text-align: center;
 
-  box-shadow: inset 0 0 20px rgba(164, 123, 60, 0.07);
+  box-shadow:
+    inset 0 0 20px rgba(164, 123, 60, 0.07);
 }
 
 .sanskrit-panel .verse {
   color: #493020;
+
   font-family: var(--font-sanskrit);
   font-size: clamp(21px, 3vw, 27px);
+
   line-height: 2.1;
 }
 
@@ -491,6 +596,7 @@
   margin-top: 18px;
 
   color: #80633f;
+
   font-family: var(--font-heading);
   font-size: 17px;
   font-style: italic;
@@ -501,6 +607,7 @@
   padding-top: 20px;
 
   border-top: 1px solid #cdb78d;
+
   color: #574735;
 
   font-size: 15px;
@@ -516,8 +623,10 @@
   padding: 22px 25px;
 
   background: #f0e5d0;
+
   border: 1px solid #dfcfad;
   border-left: 3px solid #a47b3c;
+
   color: #66533d;
 
   font-size: 15px;
@@ -528,8 +637,10 @@
   margin-bottom: 10px;
 
   color: #a47b3c;
+
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -543,14 +654,17 @@
   padding: 24px 28px;
 
   background: #f0e5d0;
+
   border: 1px solid #d8c49e;
 }
 
 .article-toc a {
   display: block;
+
   padding: 8px 0;
 
   color: #60472d;
+
   font-size: 14px;
   text-decoration: none;
 }
@@ -565,6 +679,7 @@
 
 .manuscript-references {
   max-width: 740px;
+
   margin: 75px auto 0;
   padding-top: 35px;
 
@@ -574,11 +689,13 @@
 .manuscript-references h2 {
   font-family: var(--font-heading);
   font-size: 30px;
+
   color: #493020;
 }
 
 .manuscript-references ol {
   padding-left: 25px;
+
   color: #665039;
 
   font-size: 14px;
@@ -590,110 +707,12 @@
 }
 
 /* =========================================
-   RESPONSIVE ARTICLE READING
-========================================= */
-
-@media (max-width: 768px) {
-
-  .article-prose {
-    font-size: 15px;
-    line-height: 1.8;
-  }
-
-  .article-prose h1 {
-    font-size: 32px;
-    margin-top: 42px;
-  }
-
-  /* Ancient manuscript badge on mobile */
-
-  .article-prose h2 {
-    margin-top: 65px;
-    margin-bottom: 30px;
-    padding: 11px 21px;
-
-    font-size: 23px;
-    line-height: 1.4;
-  }
-
-  /* More separation between major sections */
-
-  .article-prose h2 ~ h2 {
-    margin-top: 95px;
-  }
-
-  .article-prose h2::after {
-    width: 48px;
-  }
-
-  .article-prose h3 {
-    font-size: 22px;
-    margin-top: 34px;
-    margin-bottom: 14px;
-  }
-
-  .article-prose h3 + p {
-    margin-top: -6px;
-    margin-bottom: 10px;
-  }
-
-  .article-prose h3 + p strong {
-    font-size: 13px;
-  }
-
-  .article-prose h4 {
-    font-size: 18px;
-    margin-bottom: 4px;
-  }
-
-  .article-prose h4 + p {
-    margin-top: 0;
-    margin-bottom: 22px;
-  }
-
-  .article-prose blockquote {
-    padding: 20px 22px;
-    font-size: 18px;
-  }
-
-  .article-prose hr {
-    margin: 45px auto;
-  }
-
-  .article-prose table {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .article-prose pre {
-    padding: 16px;
-    font-size: 12px;
-  }
-
-  .article-prose .article-figure {
-    margin: 30px auto;
-  }
-
-  .sanskrit-panel {
-    padding: 22px 18px;
-  }
-
-  .manuscript-references {
-    margin-top: 55px;
-  }
-}
-
-/* =========================================
    ARTICLE TOOLBAR
-   SHARE BUTTON OUTSIDE MANUSCRIPT
 ========================================= */
 
 .manuscript-shell {
   position: relative;
 }
-
-/* Toolbar sits between breadcrumb and manuscript */
 
 .manuscript-toolbar {
   position: relative;
@@ -718,8 +737,6 @@
   position: relative;
   z-index: 30;
 }
-
-/* MAIN BUTTON */
 
 .article-share-button {
   display: inline-flex;
@@ -759,6 +776,7 @@
 
 .article-share-menu {
   position: absolute;
+
   top: calc(100% + 10px);
   right: 0;
 
@@ -787,12 +805,11 @@
     visibility 0.2s ease;
 }
 
-/* Show on hover and keyboard focus */
-
 .article-share:hover .article-share-menu,
 .article-share:focus-within .article-share-menu {
   opacity: 1;
   visibility: visible;
+
   transform: translateY(0);
 }
 
@@ -843,10 +860,99 @@
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   RESPONSIVE ARTICLE READING
 ========================================= */
 
 @media (max-width: 768px) {
+
+  .article-prose {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .article-prose h1 {
+    font-size: 32px;
+    margin-top: 42px;
+  }
+
+  .article-prose h2 {
+    max-width: 96%;
+
+    margin-top: 65px;
+    margin-bottom: 35px;
+
+    padding: 19px 30px;
+
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+  .article-prose h2::before {
+    inset: 7px;
+  }
+
+  .article-prose h2 ~ h2 {
+    margin-top: 90px;
+  }
+
+  .article-prose h3 {
+    font-size: 22px;
+
+    margin-top: 34px;
+    margin-bottom: 14px;
+  }
+
+  .article-prose h3 + p {
+    margin-top: -6px;
+    margin-bottom: 10px;
+  }
+
+  .article-prose h3 + p strong {
+    font-size: 13px;
+  }
+
+  .article-prose h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .article-prose h4 + p {
+    margin-top: 0;
+    margin-bottom: 22px;
+  }
+
+  .article-prose blockquote {
+    padding: 20px 22px;
+    font-size: 18px;
+  }
+
+  .article-prose hr {
+    margin: 45px auto;
+  }
+
+  .article-prose table {
+    display: block;
+
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .article-prose pre {
+    padding: 16px;
+    font-size: 12px;
+  }
+
+  .article-prose .article-figure {
+    margin: 30px auto;
+  }
+
+  .sanskrit-panel {
+    padding: 22px 18px;
+  }
+
+  .manuscript-references {
+    margin-top: 55px;
+  }
 
   .manuscript-toolbar {
     margin-bottom: 10px;
@@ -861,7 +967,6 @@
   .article-share-menu {
     min-width: 155px;
   }
-
 }
 
 /* =========================================
@@ -877,6 +982,15 @@
 
   .article-share-button {
     padding: 8px 12px;
+  }
+
+  .article-prose h2 {
+    max-width: 98%;
+
+    padding: 16px 23px;
+
+    font-size: 19px;
+    line-height: 1.5;
   }
 
 }
