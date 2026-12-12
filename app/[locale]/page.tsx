@@ -1,5 +1,7 @@
 
 import LanguageSwitcher from "../../components/LanguageSwitcher";
+import MobileNavigation from "../../components/MobileNavigation";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslation } from "../../i18n";
@@ -13,11 +15,15 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "th" }];
+  return [
+    { locale: "en" },
+    { locale: "th" },
+  ];
 }
 
 export default async function Home({ params }: Props) {
   const { locale } = await params;
+
   const t = getTranslation(locale);
 
   if (!t) {
@@ -26,21 +32,39 @@ export default async function Home({ params }: Props) {
 
   return (
     <main>
-      {/* NAVIGATION */}
-      <header className="bg-[#21170f] text-[#e8d8b5] border-b border-[#a47b3c]/40">
-        <div className="site-container min-h-24 flex items-center justify-between gap-6">
-          <Link href={`/${locale}`} className="no-underline shrink-0">
+
+      {/* =========================================
+          NAVIGATION
+      ========================================= */}
+
+      <header className="site-header bg-[#21170f] text-[#e8d8b5] border-b border-[#a47b3c]/40">
+
+        <div className="site-container min-h-24 flex items-center justify-between gap-4">
+
+          {/* LOGO */}
+
+          <Link
+            href={`/${locale}`}
+            className="no-underline shrink-0"
+          >
             <div className="text-[#c6a568] text-xs tracking-[.35em]">
               MICKYT
             </div>
 
-            <div className="font-serif text-2xl tracking-wider">
+            <div className="font-serif text-xl sm:text-2xl tracking-wider">
               KNOW THE VEDIC
             </div>
           </Link>
 
-          <nav className="hidden lg:flex gap-7 text-sm">
-            <a href="#home" className="hover:text-[#c6a568]">
+
+          {/* DESKTOP NAVIGATION */}
+
+          <nav className="hidden lg:flex items-center gap-7 text-sm">
+
+            <a
+              href="#home"
+              className="hover:text-[#c6a568]"
+            >
               {t.navigation.home}
             </a>
 
@@ -51,38 +75,63 @@ export default async function Home({ params }: Props) {
               {t.navigation.library}
             </Link>
 
-            <a href="#philosophy" className="hover:text-[#c6a568]">
+            <a
+              href="#philosophy"
+              className="hover:text-[#c6a568]"
+            >
               {t.navigation.philosophy}
             </a>
 
-            <a href="#sciences" className="hover:text-[#c6a568]">
+            <a
+              href="#sciences"
+              className="hover:text-[#c6a568]"
+            >
               {t.navigation.sciences}
             </a>
 
-            <a href="#about" className="hover:text-[#c6a568]">
+            <a
+              href="#about"
+              className="hover:text-[#c6a568]"
+            >
               {t.navigation.about}
             </a>
+
           </nav>
 
-          <div className="flex items-center gap-3">
+
+          {/* RIGHT SIDE */}
+
+          <div className="flex items-center gap-3 shrink-0">
+
+            {/* LANGUAGE SWITCHER */}
+
             <LanguageSwitcher />
 
-            <a
-              href="#library"
-              className="vedic-outline text-sm hidden sm:inline-block"
-            >
-              {t.navigation.explore}
-            </a>
+            {/* MOBILE NAVIGATION */}
+
+            <MobileNavigation
+              locale={locale}
+              navigation={t.navigation}
+            />
+
           </div>
+
         </div>
+
       </header>
 
-      {/* HERO */}
+
+      {/* =========================================
+          HERO
+      ========================================= */}
+
       <section
         id="home"
         className="ancient-pattern relative overflow-hidden text-[#f6efdf]"
       >
+
         <div className="site-container min-h-[650px] py-28 flex flex-col items-center justify-center text-center">
+
           <div className="text-[#c6a568] text-5xl mb-8">
             ॐ
           </div>
@@ -92,11 +141,13 @@ export default async function Home({ params }: Props) {
           </p>
 
           <h1 className="text-6xl md:text-8xl max-w-4xl leading-[.95]">
+
             {t.hero.title}
 
             <span className="block italic text-[#c6a568] mt-3">
               {t.hero.titleAccent}
             </span>
+
           </h1>
 
           <div className="gold-line w-36 my-9" />
@@ -106,24 +157,40 @@ export default async function Home({ params }: Props) {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mt-10">
-            <a href="#library" className="vedic-button">
+
+            <a
+              href="#library"
+              className="vedic-button"
+            >
               {t.hero.explore}
             </a>
 
-            <a href="#journey" className="vedic-outline">
+            <a
+              href="#journey"
+              className="vedic-outline"
+            >
               {t.hero.begin}
             </a>
+
           </div>
 
           <div className="mt-20 text-[#a47b3c] text-3xl">
             ❈
           </div>
+
         </div>
+
       </section>
 
-      {/* INTRODUCTION */}
+
+      {/* =========================================
+          INTRODUCTION
+      ========================================= */}
+
       <section className="py-24">
+
         <div className="site-container max-w-4xl text-center">
+
           <p className="ornament text-xs mb-6">
             {t.introduction.eyebrow}
           </p>
@@ -141,13 +208,25 @@ export default async function Home({ params }: Props) {
           <p className="text-[#82715c] leading-8 text-base md:text-lg">
             {t.introduction.description}
           </p>
+
         </div>
+
       </section>
 
-      {/* KNOWLEDGE LIBRARY */}
-      <section id="library" className="py-24 bg-[#eee3cc]">
+
+      {/* =========================================
+          KNOWLEDGE LIBRARY
+      ========================================= */}
+
+      <section
+        id="library"
+        className="py-24 bg-[#eee3cc]"
+      >
+
         <div className="site-container">
+
           <div className="text-center mb-16">
+
             <p className="ornament text-xs mb-5">
               {t.library.eyebrow}
             </p>
@@ -159,16 +238,24 @@ export default async function Home({ params }: Props) {
             <p className="text-[#82715c] mt-5">
               {t.library.description}
             </p>
+
           </div>
 
+
+          {/* LIBRARY CATEGORIES */}
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
             {t.library.categories.map((category) => (
+
               <a
                 key={category.number}
                 href={category.href}
                 className="knowledge-card p-8 no-underline text-[#24190f]"
               >
+
                 <div className="flex justify-between items-center">
+
                   <span className="text-xs tracking-widest text-[#a47b3c]">
                     {category.number}
                   </span>
@@ -176,6 +263,7 @@ export default async function Home({ params }: Props) {
                   <span className="text-4xl text-[#a47b3c]">
                     {category.symbol}
                   </span>
+
                 </div>
 
                 <p className="text-[#a47b3c] mt-8 text-sm">
@@ -195,18 +283,29 @@ export default async function Home({ params }: Props) {
                 <div className="text-[#a47b3c] mt-7 text-sm">
                   {t.library.explore}
                 </div>
+
               </a>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* LEARNING JOURNEY */}
+
+      {/* =========================================
+          LEARNING JOURNEY
+      ========================================= */}
+
       <section
         id="journey"
         className="py-24 bg-[#21170f] text-[#f6efdf]"
       >
+
         <div className="site-container text-center">
+
           <p className="ornament text-xs mb-5">
             {t.journey.eyebrow}
           </p>
@@ -215,12 +314,18 @@ export default async function Home({ params }: Props) {
             {t.journey.title}
           </h2>
 
+
+          {/* LEARNING LEVELS */}
+
           <div className="grid md:grid-cols-3 gap-12 mt-16">
+
             {t.journey.levels.map((level) => (
+
               <div
                 key={level.number}
                 className="border border-[#a47b3c]/40 p-8"
               >
+
                 <div className="text-4xl text-[#c6a568] font-serif">
                   {level.number}
                 </div>
@@ -232,36 +337,60 @@ export default async function Home({ params }: Props) {
                 <p className="text-[#c6b99f] leading-7 text-sm mt-4">
                   {level.description}
                 </p>
+
               </div>
+
             ))}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* ABOUT */}
-      <section id="about" className="py-24">
+
+      {/* =========================================
+          ABOUT
+      ========================================= */}
+
+      <section
+        id="about"
+        className="py-24"
+      >
+
         <div className="site-container max-w-3xl text-center">
+
           <div className="text-4xl text-[#a47b3c] mb-7">
             ॐ
           </div>
 
           <h2 className="section-title">
+
             {t.about.title}
 
             <span className="block italic text-[#a47b3c] mt-2">
               {t.about.accent}
             </span>
+
           </h2>
 
           <p className="text-[#82715c] leading-8 mt-8">
             {t.about.description}
           </p>
+
         </div>
+
       </section>
 
-      {/* FOOTER */}
+
+      {/* =========================================
+          FOOTER
+      ========================================= */}
+
       <footer className="bg-[#21170f] text-[#e8d8b5] py-14">
+
         <div className="site-container text-center">
+
           <div className="text-[#c6a568] text-3xl mb-3">
             ॐ
           </div>
@@ -280,8 +409,11 @@ export default async function Home({ params }: Props) {
             © 2026 Mickyt – Know the Vedic.{" "}
             {t.footer.copyright}
           </p>
+
         </div>
+
       </footer>
+
     </main>
   );
 }
