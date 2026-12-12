@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslation } from "../../i18n";
 
+export const instant = false;
+
 type Props = {
   params: Promise<{
     locale: string;
