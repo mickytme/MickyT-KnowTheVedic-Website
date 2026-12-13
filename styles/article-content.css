@@ -30,8 +30,6 @@
   color: #493a29;
 }
 
-/* Manuscript drop cap */
-
 .article-prose > p:first-of-type::first-letter {
   float: left;
   margin: 7px 10px 0 0;
@@ -261,7 +259,7 @@
 ========================================= */
 
 .article-prose h2[id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 100px;
 }
 
 /* =========================================
@@ -851,13 +849,11 @@
 
 /* =========================================
    FIXED NAVIGATOR CONTAINER
-   TOP-RIGHT POSITION
 ========================================= */
 
 .manuscript-section-map {
   position: fixed;
 
-  /* Position below the website header */
   top: 120px;
   right: 0;
 
@@ -865,7 +861,6 @@
 
   width: 320px;
 
-  /* Do not vertically center */
   margin: 0;
   transform: none;
 
@@ -1325,7 +1320,6 @@
 
   /* =======================================
      TABLET NAVIGATOR
-     TOP-RIGHT POSITION
   ======================================= */
 
   .manuscript-section-map {
@@ -1381,7 +1375,6 @@
 
   /* =======================================
      MOBILE NAVIGATOR
-     TOP-RIGHT POSITION
   ======================================= */
 
   .manuscript-section-map {
@@ -1393,8 +1386,6 @@
     width: min(270px, calc(100vw - 48px));
 
     margin: 0;
-
-    /* Keep navigator at the top */
     transform: none;
   }
 
@@ -1427,6 +1418,15 @@
 }
 
 /* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.article-prose a:focus-visible {
+  outline: 2px solid #986d34;
+  outline-offset: 3px;
+}
+
+/* =========================================
    REDUCED MOTION ACCESSIBILITY
 ========================================= */
 
@@ -1434,7 +1434,77 @@
   .section-map-dropdown,
   .section-map-trigger,
   .section-map-chevron,
-  .section-map-list a {
+  .section-map-list a,
+  .article-share-button,
+  .article-share-menu,
+  .article-prose a {
+    transition: none !important;
+  }
+
+  .article-prose h2 {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================
+   DYNAMIC ARTICLE SECTION MAP POSITION
+========================================= */
+
+.manuscript-section-map {
+  position: fixed;
+
+  /* JavaScript dynamically updates this value. */
+  top: 50vh;
+
+  right: 0;
+  left: auto;
+
+  transform: translateY(-50%);
+
+  z-index: 1000;
+
+  transition:
+    top 220ms ease,
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+/* Hide navigator outside the article area. */
+
+.manuscript-section-map.is-outside-article {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Show navigator when article is visible. */
+
+.manuscript-section-map.is-article-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Preserve the right-side trigger. */
+
+.manuscript-section-map .section-map-trigger {
+  position: relative;
+}
+
+/* Keep dropdown opening toward the left. */
+
+.manuscript-section-map .section-map-dropdown {
+  right: 100%;
+  left: auto;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .manuscript-section-map {
     transition: none;
   }
 }

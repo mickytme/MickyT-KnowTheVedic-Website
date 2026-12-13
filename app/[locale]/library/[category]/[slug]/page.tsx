@@ -83,17 +83,13 @@ function extractSections(content: string): ArticleSection[] {
       continue;
     }
 
-    if (insideCodeBlock) {
-      continue;
-    }
+    if (insideCodeBlock) continue;
 
     const headingMatch = line.match(
       /^##[ \t]+(.+?)[ \t]*#*[ \t]*$/
     );
 
-    if (!headingMatch) {
-      continue;
-    }
+    if (!headingMatch) continue;
 
     const title = headingMatch[1]
       .replace(/[`*_~]/g, "")
@@ -138,15 +134,11 @@ export async function generateMetadata({
     slug,
   } = await params;
 
-  if (!isValidLocale(locale)) {
-    return {};
-  }
+  if (!isValidLocale(locale)) return {};
 
   const article = getArticle(categorySlug, slug, locale);
 
-  if (!article) {
-    return {};
-  }
+  if (!article) return {};
 
   return {
     title: article.title,
@@ -171,10 +163,7 @@ function createMdxComponents(sections: ArticleSection[]) {
       sectionIndex += 1;
 
       return (
-        <h2
-          {...props}
-          id={section?.id}
-        />
+        <h2 {...props} id={section?.id} />
       );
     },
 
@@ -206,10 +195,7 @@ function createMdxComponents(sections: ArticleSection[]) {
       src,
       alt,
     }: ComponentProps<"img">) => {
-      if (
-        typeof src !== "string" ||
-        !src.trim()
-      ) {
+      if (typeof src !== "string" || !src.trim()) {
         return null;
       }
 
@@ -325,9 +311,7 @@ export default async function ArticlePage({
   return (
     <main className="manuscript-shell">
 
-      {/* ==================================
-          BREADCRUMB
-      ================================== */}
+      {/* BREADCRUMB */}
 
       <div className="manuscript-breadcrumb">
         <Link href={`/${locale}/library`}>
@@ -341,9 +325,7 @@ export default async function ArticlePage({
         </Link>
       </div>
 
-      {/* ==================================
-          ARTICLE TOOLBAR
-      ================================== */}
+      {/* ARTICLE TOOLBAR */}
 
       <div className="manuscript-toolbar">
         <ArticleShare
@@ -353,18 +335,13 @@ export default async function ArticlePage({
         />
       </div>
 
-      {/* ==================================
-          ANCIENT MANUSCRIPT
-      ================================== */}
+      {/* ANCIENT MANUSCRIPT */}
 
       <article className="manuscript-page">
 
         <div className="manuscript-inner">
 
-          {/* ==================================
-              TOP-RIGHT SECTION NAVIGATOR
-              ANCHORED TO THE PAPER
-          ================================== */}
+          {/* SECTION NAVIGATOR - TOP RIGHT */}
 
           <ArticleSectionMap
             sections={sections}
@@ -381,9 +358,7 @@ export default async function ArticlePage({
             &nbsp; ॐ &nbsp;
           </div>
 
-          {/* ==================================
-              ARTICLE HEADER
-          ================================== */}
+          {/* ARTICLE HEADER */}
 
           <header className="manuscript-header">
 
@@ -409,9 +384,7 @@ export default async function ArticlePage({
 
           </header>
 
-          {/* ==================================
-              ARTICLE CONTENT
-          ================================== */}
+          {/* ARTICLE CONTENT */}
 
           <div className="article-prose">
             <MDXRemote
@@ -420,9 +393,7 @@ export default async function ArticlePage({
             />
           </div>
 
-          {/* ==================================
-              TEXTUAL REFERENCES
-          ================================== */}
+          {/* TEXTUAL REFERENCES */}
 
           <section className="manuscript-references">
 
@@ -454,9 +425,7 @@ export default async function ArticlePage({
 
           </section>
 
-          {/* ==================================
-              FOOTER
-          ================================== */}
+          {/* FOOTER */}
 
           <footer className="manuscript-footer">
 

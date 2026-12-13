@@ -31,11 +31,91 @@ export default function ArticleSectionMap({
   labels,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isArticleVisible, setIsArticleVisible] = useState(false);
+
+  const [position, setPosition] = useState({
+    top: 0,
+    right: 0,
+  });
 
   const navigatorRef = useRef<HTMLElement>(null);
-
-  // Unique panel ID for accessibility
   const panelId = useId();
+
+  // ========================================
+  // POSITION NAVIGATOR AT ARTICLE TOP-RIGHT
+  // ========================================
+
+  useEffect(() => {
+    let animationFrame = 0;
+
+    function updatePosition() {
+      cancelAnimationFrame(animationFrame);
+
+      animationFrame = requestAnimationFrame(() => {
+        const article = document.querySelector(".article-prose");
+
+        if (!article || sections.length === 0) {
+          setIsArticleVisible(false);
+          return;
+        }
+
+        const articleRect = article.getBoundingClientRect();
+
+        // Show navigator while the article is in the viewport.
+        const articleVisible =
+          articleRect.bottom > 0 &&
+          articleRect.top < window.innerHeight;
+
+        setIsArticleVisible(articleVisible);
+
+        if (!articleVisible) return;
+
+        // Measure the navigator trigger.
+        const trigger = navigatorRef.current?.querySelector(
+          ".section-map-trigger"
+        );
+
+        const triggerHeight = trigger?.getBoundingClientRect().height ?? 145;
+
+        // Align the trigger with the top-right corner of the article.
+        const topOffset = 12;
+
+        const nextTop = Math.max(
+          12,
+          Math.min(
+            articleRect.top + topOffset,
+            window.innerHeight - triggerHeight - 12
+          )
+        );
+
+        // Align the navigator's right edge with the paper's right edge.
+        const nextRight = Math.max(
+          0,
+          window.innerWidth - articleRect.right
+        );
+
+        setPosition({
+          top: Math.round(nextTop),
+          right: Math.round(nextRight),
+        });
+      });
+    }
+
+    updatePosition();
+
+    window.addEventListener("scroll", updatePosition, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updatePosition);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+
+      window.removeEventListener("scroll", updatePosition);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [sections]);
 
   // ========================================
   // CLOSE NAVIGATOR WHEN CLICKING OUTSIDE
@@ -72,7 +152,7 @@ export default function ArticleSectionMap({
   }, [isOpen]);
 
   // ========================================
-  // CLOSE NAVIGATOR AFTER SELECTING A SECTION
+  // CLOSE AFTER SELECTING A SECTION
   // ========================================
 
   function handleSectionClick() {
@@ -88,7 +168,13 @@ export default function ArticleSectionMap({
       ref={navigatorRef}
       className={`manuscript-section-map ${
         isOpen ? "is-open" : ""
+      } ${
+        isArticleVisible ? "is-article-visible" : "is-outside-article"
       }`}
+      style={{
+        top: `${position.top}px`,
+        right: `${position.right}px`,
+      }}
       aria-label={labels.sections}
     >
       {/* ==================================
@@ -105,10 +191,7 @@ export default function ArticleSectionMap({
           setIsOpen((current) => !current);
         }}
       >
-        <span
-          className="section-map-icon"
-          aria-hidden="true"
-        >
+        <span className="section-map-icon" aria-hidden="true">
           ☷
         </span>
 
@@ -116,10 +199,7 @@ export default function ArticleSectionMap({
           {labels.sections}
         </span>
 
-        <span
-          className="section-map-chevron"
-          aria-hidden="true"
-        >
+        <span className="section-map-chevron" aria-hidden="true">
           ‹
         </span>
       </button>
@@ -134,32 +214,19 @@ export default function ArticleSectionMap({
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
-        {/* Panel heading */}
-
         <div className="section-map-heading">
-          <span
-            className="section-map-ornament"
-            aria-hidden="true"
-          >
+          <span className="section-map-ornament" aria-hidden="true">
             ✦
           </span>
 
           <span>{labels.contents}</span>
 
-          <span
-            className="section-map-ornament"
-            aria-hidden="true"
-          >
+          <span className="section-map-ornament" aria-hidden="true">
             ✦
           </span>
         </div>
 
-        {/* Decorative divider */}
-
-        <div
-          className="section-map-divider"
-          aria-hidden="true"
-        >
+        <div className="section-map-divider" aria-hidden="true">
           ❧ ───── ✦ ───── ❧
         </div>
 

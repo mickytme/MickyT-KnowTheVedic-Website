@@ -496,6 +496,41 @@ a {
 }
 
 /* =========================================
+   ALTERNATING MANUSCRIPT BADGE BORDERS
+========================================= */
+
+/*
+  Even-numbered section headings reverse
+  their outer corner treatment.
+*/
+
+.article-prose h2:nth-of-type(even) {
+  border-radius:
+    7px 3px 6px 4px /
+    5px 3px 5px 3px;
+}
+
+/*
+  Mirror the inner decorative border only.
+
+  The individual scale property preserves
+  any existing transform declaration.
+*/
+
+.article-prose h2:nth-of-type(even)::before {
+  scale: -1 1;
+}
+
+/*
+  Odd-numbered headings retain the
+  original inner border orientation.
+*/
+
+.article-prose h2:nth-of-type(odd)::before {
+  scale: 1 1;
+}
+
+/* =========================================
    BADGE LINKS AND INLINE TEXT
 ========================================= */
 
