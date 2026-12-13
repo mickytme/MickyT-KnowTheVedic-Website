@@ -1,7 +1,13 @@
 
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 // ==========================================
 // TYPES
@@ -32,6 +38,7 @@ export default function ArticleSectionMap({
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [isArticleVisible, setIsArticleVisible] = useState(false);
+  const [isPositionReady, setIsPositionReady] = useState(false);
 
   const [position, setPosition] = useState({
     top: 0,
@@ -42,80 +49,139 @@ export default function ArticleSectionMap({
   const panelId = useId();
 
   // ========================================
-  // POSITION NAVIGATOR AT ARTICLE TOP-RIGHT
+  // INITIAL POSITION BEFORE FIRST PAINT
   // ========================================
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let animationFrame = 0;
 
-    function updatePosition() {
+    function calculatePosition() {
+      const article = document.querySelector(".article-prose");
+
+      if (!article || sections.length === 0) {
+        setIsArticleVisible(false);
+        setIsPositionReady(true);
+        return;
+      }
+
+      const articleRect = article.getBoundingClientRect();
+
+      // Check whether the article is in the viewport.
+      const articleVisible =
+        articleRect.bottom > 0 &&
+        articleRect.top < window.innerHeight;
+
+      setIsArticleVisible(articleVisible);
+
+      if (!articleVisible) {
+        setIsPositionReady(true);
+        return;
+      }
+
+      // Measure the navigator trigger.
+      const trigger = navigatorRef.current?.querySelector(
+        ".section-map-trigger"
+      );
+
+      const triggerHeight =
+        trigger?.getBoundingClientRect().height ?? 145;
+
+      // Position the badge near the article's top edge.
+      const topOffset = 12;
+
+      const nextTop = Math.max(
+        12,
+        Math.min(
+          articleRect.top + topOffset,
+          window.innerHeight - triggerHeight - 12
+        )
+      );
+
+      // Align the badge with the paper's right edge.
+      const nextRight = Math.max(
+        0,
+        window.innerWidth - articleRect.right
+      );
+
+      const nextPosition = {
+        top: Math.round(nextTop),
+        right: Math.round(nextRight),
+      };
+
+      setPosition((current) => {
+        if (
+          current.top === nextPosition.top &&
+          current.right === nextPosition.right
+        ) {
+          return current;
+        }
+
+        return nextPosition;
+      });
+
+      setIsPositionReady(true);
+    }
+
+    function schedulePositionUpdate() {
       cancelAnimationFrame(animationFrame);
 
       animationFrame = requestAnimationFrame(() => {
-        const article = document.querySelector(".article-prose");
-
-        if (!article || sections.length === 0) {
-          setIsArticleVisible(false);
-          return;
-        }
-
-        const articleRect = article.getBoundingClientRect();
-
-        // Show navigator while the article is in the viewport.
-        const articleVisible =
-          articleRect.bottom > 0 &&
-          articleRect.top < window.innerHeight;
-
-        setIsArticleVisible(articleVisible);
-
-        if (!articleVisible) return;
-
-        // Measure the navigator trigger.
-        const trigger = navigatorRef.current?.querySelector(
-          ".section-map-trigger"
-        );
-
-        const triggerHeight = trigger?.getBoundingClientRect().height ?? 145;
-
-        // Align the trigger with the top-right corner of the article.
-        const topOffset = 12;
-
-        const nextTop = Math.max(
-          12,
-          Math.min(
-            articleRect.top + topOffset,
-            window.innerHeight - triggerHeight - 12
-          )
-        );
-
-        // Align the navigator's right edge with the paper's right edge.
-        const nextRight = Math.max(
-          0,
-          window.innerWidth - articleRect.right
-        );
-
-        setPosition({
-          top: Math.round(nextTop),
-          right: Math.round(nextRight),
-        });
+        calculatePosition();
       });
     }
 
-    updatePosition();
+    // Calculate immediately before the browser paints.
+    calculatePosition();
 
-    window.addEventListener("scroll", updatePosition, {
+    // Continue updating during scrolling and resizing.
+    window.addEventListener("scroll", schedulePositionUpdate, {
       passive: true,
     });
 
-    window.addEventListener("resize", updatePosition);
+    window.addEventListener("resize", schedulePositionUpdate);
+
+    // Recalculate if the article changes dimensions.
+    const article = document.querySelector(".article-prose");
+
+    const resizeObserver = article
+      ? new ResizeObserver(schedulePositionUpdate)
+      : null;
+
+    if (article && resizeObserver) {
+      resizeObserver.observe(article);
+    }
 
     return () => {
       cancelAnimationFrame(animationFrame);
 
-      window.removeEventListener("scroll", updatePosition);
-      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", schedulePositionUpdate);
+      window.removeEventListener("resize", schedulePositionUpdate);
+
+      resizeObserver?.disconnect();
     };
   }, [sections]);
+
+  // ========================================
+  // START PAGE AT THE TOP ON RELOAD
+  // ========================================
+
+  useLayoutEffect(() => {
+    // Remove a previously selected section hash.
+    if (window.location.hash) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+
+    // Restore the page to the top.
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, []);
 
   // ========================================
   // CLOSE NAVIGATOR WHEN CLICKING OUTSIDE
@@ -169,11 +235,17 @@ export default function ArticleSectionMap({
       className={`manuscript-section-map ${
         isOpen ? "is-open" : ""
       } ${
-        isArticleVisible ? "is-article-visible" : "is-outside-article"
+        isArticleVisible
+          ? "is-article-visible"
+          : "is-outside-article"
       }`}
       style={{
         top: `${position.top}px`,
         right: `${position.right}px`,
+
+        // Prevent the badge from appearing at 0, 0
+        // before its initial position is calculated.
+        visibility: isPositionReady ? "visible" : "hidden",
       }}
       aria-label={labels.sections}
     >
