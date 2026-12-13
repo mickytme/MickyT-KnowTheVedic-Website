@@ -1,0 +1,132 @@
+
+/* =========================================
+   SITE LAYOUT
+========================================= */
+
+.site-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+  position: relative;
+  z-index: 50;
+}
+
+/* =========================================
+   ANCIENT DECORATIVE BACKGROUND
+========================================= */
+
+.ancient-pattern {
+  background-color: var(--ink);
+
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 30%,
+      rgba(198, 165, 104, .09) 31%,
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 48%,
+      rgba(198, 165, 104, .06) 49%,
+      transparent 50%
+    );
+
+  background-size: 110px 110px;
+}
+
+/* =========================================
+   DECORATIVE GOLD ELEMENTS
+========================================= */
+
+.gold-line {
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: .35em;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  font-weight: 500;
+}
+
+/* =========================================
+   KNOWLEDGE CARDS
+========================================= */
+
+.knowledge-card {
+  background: #fffaf0;
+  border: 1px solid #dfcfad;
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 14px 35px rgba(49, 33, 18, .12);
+}
+
+/* =========================================
+   VEDIC BUTTONS
+========================================= */
+
+.vedic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 25px;
+
+  background: var(--gold);
+  color: #fffaf0;
+
+  text-decoration: none;
+
+  transition: background .2s ease;
+}
+
+.vedic-button:hover {
+  background: var(--brown);
+}
+
+.vedic-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 24px;
+
+  border: 1px solid var(--gold);
+  color: var(--parchment);
+
+  text-decoration: none;
+
+  transition: all .2s ease;
+}
+
+.vedic-outline:hover {
+  background: var(--gold);
+  color: white;
+}

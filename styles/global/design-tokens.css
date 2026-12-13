@@ -1,0 +1,31 @@
+
+/* =========================================
+   GLOBAL DESIGN TOKENS
+========================================= */
+
+:root {
+  --ink: #24190f;
+  --brown: #493020;
+
+  --gold: #a47b3c;
+  --gold-light: #c6a568;
+
+  --parchment: #e8d8b5;
+  --ivory: #f6efdf;
+  --muted: #82715c;
+
+  --paper: #f3e8ce;
+  --paper-light: #fbf5e8;
+  --paper-dark: #e6d4b2;
+
+  --ink-primary: #342419;
+  --ink-secondary: #66533d;
+  --ink-muted: #89775e;
+
+  --antique-gold: #a47b3c;
+  --border-ancient: #cdb78d;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-sanskrit: 'Noto Serif Devanagari', serif;
+}

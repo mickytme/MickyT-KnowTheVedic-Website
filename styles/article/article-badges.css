@@ -1,0 +1,87 @@
+
+/* =========================================
+   DARK ANCIENT MANUSCRIPT BADGES
+   ARTICLE SECTION HEADINGS
+========================================= */
+
+.article-prose h2 {
+  color: #f5e8c9 !important;
+
+  background-color: #302116 !important;
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 25%,
+      rgba(196, 151, 83, 0.16),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(0, 0, 0, 0.28),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #493321 0%,
+      #302116 48%,
+      #24180f 100%
+    ) !important;
+
+  border-color: #a47b3c !important;
+
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.65),
+    0 0 8px rgba(198, 165, 104, 0.15);
+
+  box-shadow:
+    0 4px 12px rgba(36, 25, 15, 0.22),
+    inset 0 1px 0 rgba(255, 231, 185, 0.12),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   ANTIQUE INNER BADGE BORDER
+========================================= */
+
+.article-prose h2::before {
+  border-color: rgba(198, 165, 104, 0.55) !important;
+}
+
+/* =========================================
+   ALTERNATING MANUSCRIPT BADGE BORDERS
+========================================= */
+
+.article-prose h2:nth-of-type(even) {
+  border-radius:
+    7px 3px 6px 4px /
+    5px 3px 5px 3px;
+}
+
+.article-prose h2:nth-of-type(even)::before {
+  scale: -1 1;
+}
+
+.article-prose h2:nth-of-type(odd)::before {
+  scale: 1 1;
+}
+
+/* =========================================
+   BADGE LINKS AND INLINE TEXT
+========================================= */
+
+.article-prose h2 a,
+.article-prose h2 strong,
+.article-prose h2 span {
+  color: #f5e8c9 !important;
+}
+
+/* =========================================
+   MOBILE BADGE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 768px) {
+  .article-prose h2 {
+    color: #f5e8c9 !important;
+    border-color: #a47b3c !important;
+  }
+}

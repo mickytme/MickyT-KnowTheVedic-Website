@@ -1,0 +1,202 @@
+
+/* =========================================
+   ARTICLE SECTION NAVIGATOR
+   SNAP TO RIGHT EDGE OF PAPER
+========================================= */
+
+/*
+  .manuscript-inner is the positioning reference.
+
+  The navigator sits directly against its
+  right boundary, with no 25px gap.
+*/
+
+.manuscript-page {
+  position: relative;
+}
+
+.manuscript-inner {
+  position: relative;
+}
+
+/* =========================================
+   NAVIGATOR CONTAINER
+========================================= */
+
+.manuscript-section-map {
+  position: absolute !important;
+
+  top: 25px !important;
+  right: 0 !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  width: auto !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+
+  z-index: 1000;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   VERTICAL SECTION BADGE
+========================================= */
+
+.manuscript-section-map .section-map-trigger {
+  position: absolute !important;
+
+  top: 0 !important;
+  right: 0 !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  display: flex;
+
+  width: max-content;
+  height: auto;
+
+  margin: 0 !important;
+
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  transform: none !important;
+
+  z-index: 2;
+
+  pointer-events: auto;
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* =========================================
+   BADGE HOVER
+   PRESERVE EDGE ALIGNMENT
+========================================= */
+
+.manuscript-section-map .section-map-trigger:hover {
+  position: absolute !important;
+
+  top: 0 !important;
+  right: 0 !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  margin: 0 !important;
+
+  transform: none !important;
+}
+
+/* =========================================
+   BADGE KEYBOARD FOCUS
+========================================= */
+
+.manuscript-section-map .section-map-trigger:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   DROPDOWN PANEL
+   OPENS TO THE LEFT
+========================================= */
+
+.manuscript-section-map .section-map-dropdown {
+  position: absolute !important;
+
+  top: 0 !important;
+  right: calc(100% + 12px) !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  width: 320px;
+  max-width: calc(100vw - 48px);
+
+  margin: 0;
+
+  z-index: 1;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(8px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+/* =========================================
+   EXPANDED STATE
+========================================= */
+
+.manuscript-section-map.is-open .section-map-dropdown {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   TABLET NAVIGATOR
+========================================= */
+
+@media (max-width: 768px) {
+  .manuscript-section-map {
+    top: 18px !important;
+    right: 0 !important;
+  }
+
+  .manuscript-section-map .section-map-dropdown {
+    width: 290px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVIGATOR
+========================================= */
+
+@media (max-width: 480px) {
+  .manuscript-section-map {
+    top: 12px !important;
+    right: 0 !important;
+  }
+
+  .manuscript-section-map .section-map-dropdown {
+    width: min(260px, calc(100vw - 48px));
+  }
+}
+
+/* =========================================
+   NAVIGATOR ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .manuscript-section-map .section-map-dropdown {
+    transition: none;
+  }
+
+  .manuscript-section-map .section-map-trigger {
+    transition: none;
+  }
+}
