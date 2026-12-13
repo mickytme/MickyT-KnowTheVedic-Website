@@ -88,56 +88,39 @@
 
   text-align: center;
 
-  /* Aged parchment base */
-
   background-color: #d6b878;
 
   background-image:
-
-    /* Dark aged stains */
-
     radial-gradient(
       ellipse at 12% 20%,
       rgba(105, 67, 30, 0.22),
       transparent 35%
     ),
-
     radial-gradient(
       ellipse at 85% 75%,
       rgba(105, 65, 26, 0.20),
       transparent 38%
     ),
-
     radial-gradient(
       ellipse at 48% 90%,
       rgba(126, 79, 30, 0.15),
       transparent 25%
     ),
-
-    /* Faded golden areas */
-
     radial-gradient(
       circle at 70% 15%,
       rgba(255, 244, 204, 0.45),
       transparent 22%
     ),
-
-    /* Small paper imperfections */
-
     radial-gradient(
       circle at 25% 70%,
       rgba(81, 49, 19, 0.25) 0 1px,
       transparent 2px
     ),
-
     radial-gradient(
       circle at 75% 35%,
       rgba(81, 49, 19, 0.22) 0 1px,
       transparent 2px
     ),
-
-    /* Horizontal paper fibers */
-
     repeating-linear-gradient(
       8deg,
       rgba(112, 77, 38, 0.045) 0px,
@@ -145,9 +128,6 @@
       transparent 1px,
       transparent 4px
     ),
-
-    /* Vertical paper fibers */
-
     repeating-linear-gradient(
       95deg,
       rgba(255, 242, 203, 0.08) 0px,
@@ -155,9 +135,6 @@
       transparent 1px,
       transparent 6px
     ),
-
-    /* Parchment color */
-
     linear-gradient(
       110deg,
       #c9a35e 0%,
@@ -168,8 +145,6 @@
     );
 
   border: 1px solid rgba(139, 99, 47, 0.65);
-
-  /* Irregular torn-paper silhouette */
 
   clip-path: polygon(
     2% 5%,
@@ -216,8 +191,6 @@
   );
 
   transform: rotate(-0.35deg);
-
-  /* Aged paper depth */
 
   box-shadow:
     inset 0 3px 8px rgba(255, 244, 207, 0.45),
@@ -281,6 +254,14 @@
 
 .article-prose h2 ~ h2 {
   margin-top: 110px;
+}
+
+/* =========================================
+   SECTION ANCHOR NAVIGATION
+========================================= */
+
+.article-prose h2[id] {
+  scroll-margin-top: 80px;
 }
 
 /* =========================================
@@ -860,11 +841,385 @@
 }
 
 /* =========================================
+   MANUSCRIPT SECTION NAVIGATOR
+   TOP-RIGHT SLIDING PARCHMENT PANEL
+========================================= */
+
+.manuscript-inner {
+  position: relative;
+}
+
+/* =========================================
+   FIXED NAVIGATOR CONTAINER
+   TOP-RIGHT POSITION
+========================================= */
+
+.manuscript-section-map {
+  position: fixed;
+
+  /* Position below the website header */
+  top: 120px;
+  right: 0;
+
+  z-index: 1000;
+
+  width: 320px;
+
+  /* Do not vertically center */
+  margin: 0;
+  transform: none;
+
+  font-family: var(--font-body);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   VERTICAL NAVIGATOR TRIGGER
+========================================= */
+
+.section-map-trigger {
+  position: absolute;
+
+  top: 0;
+  right: 100%;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 145px;
+  padding: 16px 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eee0bf,
+      #dfc99b,
+      #ead8b2
+    );
+
+  border: 1px solid rgba(139, 99, 47, 0.65);
+  border-right: none;
+  border-radius: 5px 0 0 5px;
+
+  color: #684a27;
+
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  writing-mode: vertical-rl;
+
+  cursor: pointer;
+
+  pointer-events: auto;
+
+  box-shadow:
+    inset 0 1px 3px rgba(255, 250, 224, 0.8),
+    -4px 3px 12px rgba(74, 49, 22, 0.12);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.section-map-trigger:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #e4d0a7,
+      #d3b982,
+      #e7d3a9
+    );
+
+  border-color: #986d34;
+
+  box-shadow:
+    inset 0 1px 3px rgba(255, 250, 224, 0.8),
+    -5px 4px 14px rgba(74, 49, 22, 0.2);
+}
+
+.section-map-trigger:focus-visible {
+  outline: 2px solid #986d34;
+  outline-offset: 3px;
+}
+
+/* Navigator icon */
+
+.section-map-icon {
+  font-size: 19px;
+  line-height: 1;
+
+  color: #946b32;
+}
+
+/* Trigger label */
+
+.section-map-trigger-label {
+  white-space: nowrap;
+}
+
+/* Chevron */
+
+.section-map-chevron {
+  display: inline-block;
+
+  margin-top: 4px;
+
+  font-size: 15px;
+
+  transition: transform 0.3s ease;
+}
+
+.manuscript-section-map.is-open .section-map-chevron {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   SLIDING PARCHMENT PANEL
+========================================= */
+
+.section-map-dropdown {
+  position: relative;
+
+  width: 100%;
+
+  max-height: min(70vh, 560px);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  padding: 22px 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(255, 245, 216, 0.8),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 90%,
+      rgba(164, 123, 60, 0.09),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #f3e8d0,
+      #e9d9b8,
+      #f1e4ca
+    );
+
+  border: 1px solid rgba(139, 99, 47, 0.65);
+  border-right: none;
+
+  border-radius: 5px 0 0 5px;
+
+  box-shadow:
+    inset 0 0 12px rgba(139, 99, 47, 0.08),
+    -9px 9px 25px rgba(57, 39, 19, 0.2);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(105%);
+
+  pointer-events: none;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    visibility 0.35s ease;
+}
+
+/* Open panel */
+
+.manuscript-section-map.is-open .section-map-dropdown {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   DROPDOWN HEADING
+========================================= */
+
+.section-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  margin-bottom: 13px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid rgba(139, 99, 47, 0.3);
+
+  color: #79582e;
+
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.section-map-ornament {
+  color: #a47b3c;
+  font-size: 17px;
+}
+
+/* =========================================
+   SECTION MAP DECORATIVE DIVIDER
+========================================= */
+
+.section-map-divider {
+  margin: 0 0 12px;
+
+  color: #b18b50;
+
+  font-size: 11px;
+  letter-spacing: 0.12em;
+
+  text-align: center;
+}
+
+/* =========================================
+   SECTION LIST
+========================================= */
+
+.section-map-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.section-map-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.section-map-list a {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  width: 100%;
+
+  padding: 10px 9px;
+
+  color: #60472d;
+
+  border-radius: 3px;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.6;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.section-map-list a:hover {
+  padding-left: 14px;
+
+  background: rgba(164, 123, 60, 0.13);
+
+  color: #986d34;
+}
+
+.section-map-list a:focus-visible {
+  outline: 1px solid #986d34;
+  outline-offset: 2px;
+}
+
+/* Section number */
+
+.section-map-number {
+  flex-shrink: 0;
+
+  min-width: 22px;
+
+  color: #a47b3c;
+
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+}
+
+/* Section title */
+
+.section-map-title {
+  flex: 1;
+
+  color: inherit;
+
+  overflow-wrap: anywhere;
+}
+
+/* Empty state */
+
+.section-map-empty {
+  margin: 10px 0;
+
+  color: #80633f;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   NAVIGATOR SCROLLBAR
+========================================= */
+
+.section-map-dropdown::-webkit-scrollbar {
+  width: 5px;
+}
+
+.section-map-dropdown::-webkit-scrollbar-track {
+  background: rgba(139, 99, 47, 0.08);
+}
+
+.section-map-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(139, 99, 47, 0.45);
+  border-radius: 10px;
+}
+
+.section-map-dropdown {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(139, 99, 47, 0.45)
+    rgba(139, 99, 47, 0.08);
+}
+
+/* =========================================
    RESPONSIVE ARTICLE READING
 ========================================= */
 
 @media (max-width: 768px) {
-
   .article-prose {
     font-size: 15px;
     line-height: 1.8;
@@ -967,6 +1322,34 @@
   .article-share-menu {
     min-width: 155px;
   }
+
+  /* =======================================
+     TABLET NAVIGATOR
+     TOP-RIGHT POSITION
+  ======================================= */
+
+  .manuscript-section-map {
+    position: fixed;
+
+    top: 100px;
+    right: 0;
+
+    width: 290px;
+
+    margin: 0;
+    transform: none;
+  }
+
+  .section-map-trigger {
+    min-height: 135px;
+    padding: 14px 10px;
+    font-size: 11px;
+  }
+
+  .section-map-dropdown {
+    max-height: 65vh;
+    padding: 19px 15px;
+  }
 }
 
 /* =========================================
@@ -974,7 +1357,6 @@
 ========================================= */
 
 @media (max-width: 480px) {
-
   .manuscript-toolbar {
     margin-bottom: 8px;
     padding: 0 5px;
@@ -993,4 +1375,66 @@
     line-height: 1.5;
   }
 
+  .article-prose h2[id] {
+    scroll-margin-top: 60px;
+  }
+
+  /* =======================================
+     MOBILE NAVIGATOR
+     TOP-RIGHT POSITION
+  ======================================= */
+
+  .manuscript-section-map {
+    position: fixed;
+
+    top: 85px;
+    right: 0;
+
+    width: min(270px, calc(100vw - 48px));
+
+    margin: 0;
+
+    /* Keep navigator at the top */
+    transform: none;
+  }
+
+  .section-map-trigger {
+    min-height: 125px;
+
+    padding: 12px 9px;
+
+    font-size: 10px;
+  }
+
+  .section-map-icon {
+    font-size: 17px;
+  }
+
+  .section-map-dropdown {
+    max-height: 60vh;
+
+    padding: 17px 13px;
+  }
+
+  .section-map-heading {
+    font-size: 12px;
+  }
+
+  .section-map-list a {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-map-dropdown,
+  .section-map-trigger,
+  .section-map-chevron,
+  .section-map-list a {
+    transition: none;
+  }
 }

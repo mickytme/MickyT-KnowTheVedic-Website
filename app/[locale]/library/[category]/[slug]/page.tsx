@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
 import ArticleShare from "@/components/ArticleShare";
+import ArticleSectionMap from "@/components/ArticleSectionMap";
 
 import {
   getAllArticles,
@@ -27,19 +28,100 @@ type Props = {
   }>;
 };
 
+type ArticleSection = {
+  title: string;
+  id: string;
+};
+
+// ==========================================
+// SECTION UTILITIES
+// ==========================================
+
+function createSlug(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .trim()
+    .replace(/[`*_~]/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// ==========================================
+// EXTRACT ARTICLE SECTIONS
+// ==========================================
+
+function extractSections(content: string): ArticleSection[] {
+  const lines = content.split(/\r?\n/);
+  const sections: ArticleSection[] = [];
+
+  let insideCodeBlock = false;
+  let codeFence = "";
+  let codeFenceLength = 0;
+
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+
+    if (fenceMatch) {
+      const fence = fenceMatch[1];
+      const fenceChar = fence[0];
+
+      if (!insideCodeBlock) {
+        insideCodeBlock = true;
+        codeFence = fenceChar;
+        codeFenceLength = fence.length;
+      } else if (
+        fenceChar === codeFence &&
+        fence.length >= codeFenceLength
+      ) {
+        insideCodeBlock = false;
+        codeFence = "";
+        codeFenceLength = 0;
+      }
+
+      continue;
+    }
+
+    if (insideCodeBlock) {
+      continue;
+    }
+
+    const headingMatch = line.match(
+      /^##[ \t]+(.+?)[ \t]*#*[ \t]*$/
+    );
+
+    if (!headingMatch) {
+      continue;
+    }
+
+    const title = headingMatch[1]
+      .replace(/[`*_~]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .trim();
+
+    const slug = createSlug(title);
+
+    sections.push({
+      title,
+      id: `section-${sections.length + 1}-${slug || "heading"}`,
+    });
+  }
+
+  return sections;
+}
+
 // ==========================================
 // STATIC PARAMETERS
 // ==========================================
 
 export function generateStaticParams() {
   return ["en", "th"].flatMap((locale) =>
-    getAllArticles(locale as "en" | "th").map(
-      (article) => ({
-        locale,
-        category: article.category,
-        slug: article.slug,
-      })
-    )
+    getAllArticles(locale as "en" | "th").map((article) => ({
+      locale,
+      category: article.category,
+      slug: article.slug,
+    }))
   );
 }
 
@@ -60,11 +142,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const article = getArticle(
-    categorySlug,
-    slug,
-    locale
-  );
+  const article = getArticle(categorySlug, slug, locale);
 
   if (!article) {
     return {};
@@ -80,69 +158,81 @@ export async function generateMetadata({
 // MDX COMPONENTS
 // ==========================================
 
-const components = {
-  h1: (props: ComponentProps<"h1">) => (
-    <h1 {...props} />
-  ),
+function createMdxComponents(sections: ArticleSection[]) {
+  let sectionIndex = 0;
 
-  h2: (props: ComponentProps<"h2">) => (
-    <h2 {...props} />
-  ),
+  return {
+    h1: (props: ComponentProps<"h1">) => (
+      <h1 {...props} />
+    ),
 
-  h3: (props: ComponentProps<"h3">) => (
-    <h3 {...props} />
-  ),
+    h2: (props: ComponentProps<"h2">) => {
+      const section = sections[sectionIndex];
+      sectionIndex += 1;
 
-  h4: (props: ComponentProps<"h4">) => (
-    <h4 {...props} />
-  ),
-
-  p: (props: ComponentProps<"p">) => (
-    <p {...props} />
-  ),
-
-  blockquote: (
-    props: ComponentProps<"blockquote">
-  ) => <blockquote {...props} />,
-
-  ul: (props: ComponentProps<"ul">) => (
-    <ul {...props} />
-  ),
-
-  ol: (props: ComponentProps<"ol">) => (
-    <ol {...props} />
-  ),
-
-  img: ({
-    src,
-    alt,
-  }: ComponentProps<"img">) => {
-    if (
-      typeof src !== "string" ||
-      !src.trim()
-    ) {
-      return null;
-    }
-
-    return (
-      <figure className="article-figure">
-        <img
-          src={src}
-          alt={alt || ""}
-          loading="lazy"
-          decoding="async"
-          className="article-image"
+      return (
+        <h2
+          {...props}
+          id={section?.id}
         />
+      );
+    },
 
-        {alt && (
-          <figcaption className="article-image-caption">
-            {alt}
-          </figcaption>
-        )}
-      </figure>
-    );
-  },
-};
+    h3: (props: ComponentProps<"h3">) => (
+      <h3 {...props} />
+    ),
+
+    h4: (props: ComponentProps<"h4">) => (
+      <h4 {...props} />
+    ),
+
+    p: (props: ComponentProps<"p">) => (
+      <p {...props} />
+    ),
+
+    blockquote: (
+      props: ComponentProps<"blockquote">
+    ) => <blockquote {...props} />,
+
+    ul: (props: ComponentProps<"ul">) => (
+      <ul {...props} />
+    ),
+
+    ol: (props: ComponentProps<"ol">) => (
+      <ol {...props} />
+    ),
+
+    img: ({
+      src,
+      alt,
+    }: ComponentProps<"img">) => {
+      if (
+        typeof src !== "string" ||
+        !src.trim()
+      ) {
+        return null;
+      }
+
+      return (
+        <figure className="article-figure">
+          <img
+            src={src}
+            alt={alt || ""}
+            loading="lazy"
+            decoding="async"
+            className="article-image"
+          />
+
+          {alt && (
+            <figcaption className="article-image-caption">
+              {alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
+  };
+}
 
 // ==========================================
 // ARTICLE PAGE
@@ -157,9 +247,17 @@ export default async function ArticlePage({
     slug,
   } = await params;
 
+  // ========================================
+  // VALIDATE LOCALE
+  // ========================================
+
   if (!isValidLocale(locale)) {
     notFound();
   }
+
+  // ========================================
+  // GET ARTICLE AND CATEGORY
+  // ========================================
 
   const article = getArticle(
     categorySlug,
@@ -177,6 +275,14 @@ export default async function ArticlePage({
   }
 
   // ========================================
+  // ARTICLE SECTIONS
+  // ========================================
+
+  const sections = extractSections(article.content);
+
+  const mdxComponents = createMdxComponents(sections);
+
+  // ========================================
   // TRANSLATIONS
   // ========================================
 
@@ -190,6 +296,9 @@ export default async function ArticlePage({
         "References are being prepared.",
       source: "Source",
       back: "Return to collection",
+      sections: "Sections",
+      sectionGuide: "Article Contents",
+      sectionEmpty: "No sections available.",
     },
 
     th: {
@@ -201,6 +310,9 @@ export default async function ArticlePage({
         "กำลังจัดเตรียมเอกสารอ้างอิง",
       source: "แหล่งที่มา",
       back: "กลับสู่หมวดหมู่",
+      sections: "สารบัญ",
+      sectionGuide: "หัวข้อภายในบทความ",
+      sectionEmpty: "ไม่มีหัวข้อในบทความนี้",
     },
   };
 
@@ -218,19 +330,15 @@ export default async function ArticlePage({
       ================================== */}
 
       <div className="manuscript-breadcrumb">
-
         <Link href={`/${locale}/library`}>
           {t.library}
         </Link>
 
         <span>✦</span>
 
-        <Link
-          href={`/${locale}/library/${categorySlug}`}
-        >
+        <Link href={`/${locale}/library/${categorySlug}`}>
           {category.title}
         </Link>
-
       </div>
 
       {/* ==================================
@@ -238,13 +346,11 @@ export default async function ArticlePage({
       ================================== */}
 
       <div className="manuscript-toolbar">
-
         <ArticleShare
           title={article.title}
           description={article.description}
           locale={locale}
         />
-
       </div>
 
       {/* ==================================
@@ -254,6 +360,20 @@ export default async function ArticlePage({
       <article className="manuscript-page">
 
         <div className="manuscript-inner">
+
+          {/* ==================================
+              TOP-RIGHT SECTION NAVIGATOR
+              ANCHORED TO THE PAPER
+          ================================== */}
+
+          <ArticleSectionMap
+            sections={sections}
+            labels={{
+              sections: t.sections,
+              contents: t.sectionGuide,
+              empty: t.sectionEmpty,
+            }}
+          />
 
           {/* DECORATIVE TOP */}
 
@@ -294,12 +414,10 @@ export default async function ArticlePage({
           ================================== */}
 
           <div className="article-prose">
-
             <MDXRemote
               source={article.content}
-              components={components}
+              components={mdxComponents}
             />
-
           </div>
 
           {/* ==================================
@@ -322,13 +440,11 @@ export default async function ArticlePage({
 
             {article.references.length > 0 ? (
               <ol>
-                {article.references.map(
-                  (reference) => (
-                    <li key={reference}>
-                      {reference}
-                    </li>
-                  )
-                )}
+                {article.references.map((reference) => (
+                  <li key={reference}>
+                    {reference}
+                  </li>
+                ))}
               </ol>
             ) : (
               <p>
@@ -361,9 +477,7 @@ export default async function ArticlePage({
           </div>
 
         </div>
-
       </article>
-
     </main>
   );
 }

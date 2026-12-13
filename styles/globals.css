@@ -22,7 +22,6 @@
 ========================================= */
 
 :root {
-  /* Main colors */
   --ink: #24190f;
   --brown: #493020;
 
@@ -33,7 +32,6 @@
   --ivory: #f6efdf;
   --muted: #82715c;
 
-  /* Manuscript colors */
   --paper: #f3e8ce;
   --paper-light: #fbf5e8;
   --paper-dark: #e6d4b2;
@@ -45,7 +43,6 @@
   --antique-gold: #a47b3c;
   --border-ancient: #cdb78d;
 
-  /* Typography */
   --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans', sans-serif;
   --font-sanskrit: 'Noto Serif Devanagari', serif;
@@ -65,10 +62,8 @@ html {
 
 body {
   margin: 0;
-
   background: var(--ivory);
   color: var(--ink);
-
   font-family: var(--font-body);
 
   -webkit-font-smoothing: antialiased;
@@ -157,9 +152,7 @@ a {
 
 .section-title {
   font-family: var(--font-heading);
-
   font-size: clamp(2.4rem, 5vw, 4rem);
-
   line-height: 1;
   font-weight: 500;
 }
@@ -170,7 +163,6 @@ a {
 
 .knowledge-card {
   background: #fffaf0;
-
   border: 1px solid #dfcfad;
 
   transition:
@@ -210,7 +202,6 @@ a {
 
 .vedic-outline {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
 
@@ -233,11 +224,8 @@ a {
    RESPONSIVE MOBILE NAVIGATION
 ========================================= */
 
-/* MOBILE NAVIGATION WRAPPER */
-
 .mobile-navigation {
   position: relative;
-
   display: flex;
   align-items: center;
 }
@@ -259,7 +247,6 @@ a {
   gap: 6px;
 
   background: transparent;
-
   border: 1px solid rgba(164, 123, 60, 0.55);
 
   cursor: pointer;
@@ -293,19 +280,13 @@ a {
     opacity .2s ease;
 }
 
-/* First line */
-
 .line-one.active {
   transform: translateY(7.5px) rotate(45deg);
 }
 
-/* Middle line */
-
 .line-two.active {
   opacity: 0;
 }
-
-/* Last line */
 
 .line-three.active {
   transform: translateY(-7.5px) rotate(-45deg);
@@ -344,7 +325,6 @@ a {
 
 .mobile-menu-panel a {
   display: block;
-
   padding: 15px 5px;
 
   color: #e8d8b5;
@@ -400,7 +380,6 @@ a {
 ========================================= */
 
 @keyframes mobileMenuReveal {
-
   from {
     opacity: 0;
     transform: translateY(-8px);
@@ -410,7 +389,6 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
-
 }
 
 /* =========================================
@@ -418,11 +396,9 @@ a {
 ========================================= */
 
 @media (max-width: 1023px) {
-
   .site-header .site-container {
     min-height: 88px;
   }
-
 }
 
 /* =========================================
@@ -430,11 +406,9 @@ a {
 ========================================= */
 
 @media (max-width: 768px) {
-
   .site-container {
     width: min(100% - 32px, 1180px);
   }
-
 }
 
 /* =========================================
@@ -442,7 +416,6 @@ a {
 ========================================= */
 
 @media (max-width: 480px) {
-
   .site-header .site-container {
     min-height: 76px;
     gap: 10px;
@@ -457,7 +430,6 @@ a {
     top: calc(100% + 22px);
     right: -4px;
   }
-
 }
 
 /* =========================================
@@ -465,7 +437,6 @@ a {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .mobile-menu-panel {
     animation: none;
   }
@@ -474,7 +445,6 @@ a {
   .mobile-menu-panel a {
     transition: none;
   }
-
 }
 
 /* =========================================
@@ -517,13 +487,17 @@ a {
     inset 0 -2px 5px rgba(0, 0, 0, 0.25);
 }
 
-/* Antique inner border */
+/* =========================================
+   ANTIQUE INNER BADGE BORDER
+========================================= */
 
 .article-prose h2::before {
   border-color: rgba(198, 165, 104, 0.55) !important;
 }
 
-/* Badge links and inline text */
+/* =========================================
+   BADGE LINKS AND INLINE TEXT
+========================================= */
 
 .article-prose h2 a,
 .article-prose h2 strong,
@@ -531,13 +505,173 @@ a {
   color: #f5e8c9 !important;
 }
 
-/* Mobile badge adjustments */
+/* =========================================
+   MOBILE BADGE ADJUSTMENTS
+========================================= */
 
 @media (max-width: 768px) {
-
   .article-prose h2 {
     color: #f5e8c9 !important;
     border-color: #a47b3c !important;
   }
+}
 
+/* =========================================
+   ARTICLE SECTION NAVIGATOR
+   MANUSCRIPT PAPER POSITIONING
+========================================= */
+
+.manuscript-page {
+  position: relative;
+}
+
+/*
+  Keep the inner wrapper static.
+  This allows the navigator to use the
+  manuscript paper as its positioning context.
+*/
+
+.manuscript-inner {
+  position: static;
+}
+
+/* =========================================
+   DESKTOP NAVIGATOR
+========================================= */
+
+.manuscript-section-map {
+  position: absolute !important;
+
+  top: 28px !important;
+  right: 12px !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  z-index: 1000;
+
+  width: 320px;
+
+  margin: 0 !important;
+  transform: none !important;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   NAVIGATOR TRIGGER BUTTON
+========================================= */
+
+.section-map-trigger {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  z-index: 2;
+
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* =========================================
+   EXPANDED SECTION PANEL
+   OPENS BESIDE THE ARTICLE
+========================================= */
+
+.section-map-dropdown {
+  position: absolute !important;
+
+  top: 0 !important;
+  right: calc(100% + 12px) !important;
+  left: auto !important;
+
+  width: 320px;
+
+  z-index: 1;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(8px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+/* =========================================
+   EXPANDED STATE
+========================================= */
+
+.manuscript-section-map.is-open .section-map-dropdown {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   TABLET NAVIGATOR
+========================================= */
+
+@media (max-width: 768px) {
+  .manuscript-section-map {
+    position: absolute !important;
+
+    top: 20px !important;
+    right: 10px !important;
+
+    left: auto !important;
+    bottom: auto !important;
+
+    width: 290px;
+
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .section-map-dropdown {
+    width: 290px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVIGATOR
+========================================= */
+
+@media (max-width: 480px) {
+  .manuscript-section-map {
+    position: absolute !important;
+
+    top: 14px !important;
+    right: 8px !important;
+
+    left: auto !important;
+    bottom: auto !important;
+
+    width: min(260px, calc(100vw - 48px));
+
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .section-map-dropdown {
+    width: min(260px, calc(100vw - 48px));
+  }
+}
+
+/* =========================================
+   NAVIGATOR ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-map-dropdown {
+    transition: none;
+  }
 }
