@@ -499,32 +499,15 @@ a {
    ALTERNATING MANUSCRIPT BADGE BORDERS
 ========================================= */
 
-/*
-  Even-numbered section headings reverse
-  their outer corner treatment.
-*/
-
 .article-prose h2:nth-of-type(even) {
   border-radius:
     7px 3px 6px 4px /
     5px 3px 5px 3px;
 }
 
-/*
-  Mirror the inner decorative border only.
-
-  The individual scale property preserves
-  any existing transform declaration.
-*/
-
 .article-prose h2:nth-of-type(even)::before {
   scale: -1 1;
 }
-
-/*
-  Odd-numbered headings retain the
-  original inner border orientation.
-*/
 
 .article-prose h2:nth-of-type(odd)::before {
   scale: 1 1;
@@ -556,52 +539,62 @@ a {
    MANUSCRIPT PAPER POSITIONING
 ========================================= */
 
+/*
+  IMPORTANT:
+  The navigator must be rendered inside
+  .manuscript-inner.
+
+  The manuscript-inner element is the
+  positioning reference for the badge.
+*/
+
 .manuscript-page {
   position: relative;
 }
 
-/*
-  Keep the inner wrapper static.
-  This allows the navigator to use the
-  manuscript paper as its positioning context.
-*/
-
 .manuscript-inner {
-  position: static;
+  position: relative;
 }
 
 /* =========================================
-   DESKTOP NAVIGATOR
+   NAVIGATOR CONTAINER
 ========================================= */
 
 .manuscript-section-map {
   position: absolute !important;
 
-  top: 28px !important;
-  right: 12px !important;
+  top: 25px !important;
+  right: 25px !important;
 
   left: auto !important;
   bottom: auto !important;
 
-  z-index: 1000;
-
-  width: 320px;
+  width: auto !important;
+  height: auto;
 
   margin: 0 !important;
+  padding: 0 !important;
+
   transform: none !important;
+
+  z-index: 1000;
 
   pointer-events: none;
 }
 
 /* =========================================
-   NAVIGATOR TRIGGER BUTTON
+   NAVIGATOR TRIGGER
 ========================================= */
 
-.section-map-trigger {
-  position: absolute;
+.manuscript-section-map .section-map-trigger {
+  position: relative !important;
 
-  top: 0;
-  right: 0;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  display: flex;
 
   z-index: 2;
 
@@ -610,18 +603,21 @@ a {
 }
 
 /* =========================================
-   EXPANDED SECTION PANEL
-   OPENS BESIDE THE ARTICLE
+   DROPDOWN PANEL
+   OPENS TO THE LEFT
 ========================================= */
 
-.section-map-dropdown {
+.manuscript-section-map .section-map-dropdown {
   position: absolute !important;
 
   top: 0 !important;
   right: calc(100% + 12px) !important;
+
   left: auto !important;
+  bottom: auto !important;
 
   width: 320px;
+  max-width: calc(100vw - 48px);
 
   z-index: 1;
 
@@ -657,154 +653,6 @@ a {
 
 @media (max-width: 768px) {
   .manuscript-section-map {
-    position: absolute !important;
-
-    top: 20px !important;
-    right: 10px !important;
-
-    left: auto !important;
-    bottom: auto !important;
-
-    width: 290px;
-
-    margin: 0 !important;
-    transform: none !important;
-  }
-
-  .section-map-dropdown {
-    width: 290px;
-  }
-}
-
-/* =========================================
-   MOBILE NAVIGATOR
-========================================= */
-
-@media (max-width: 480px) {
-  .manuscript-section-map {
-    position: absolute !important;
-
-    top: 14px !important;
-    right: 8px !important;
-
-    left: auto !important;
-    bottom: auto !important;
-
-    width: min(260px, calc(100vw - 48px));
-
-    margin: 0 !important;
-    transform: none !important;
-  }
-
-  .section-map-dropdown {
-    width: min(260px, calc(100vw - 48px));
-  }
-}
-
-/* =========================================
-   NAVIGATOR ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .section-map-dropdown {
-    transition: none;
-  }
-}
-
-
-/* =========================================
-   ARTICLE SECTION NAVIGATOR
-   TOP-RIGHT CORNER OF MANUSCRIPT PAPER
-========================================= */
-
-/* Manuscript paper positioning context */
-
-.manuscript-page {
-  position: relative;
-}
-
-/* Inner paper positioning context */
-
-.manuscript-inner {
-  position: relative;
-}
-
-/* =========================================
-   SECTION MAP POSITION
-========================================= */
-
-.manuscript-section-map {
-  position: absolute !important;
-
-  top: 25px !important;
-  right: 25px !important;
-
-  left: auto !important;
-  bottom: auto !important;
-
-  width: auto !important;
-
-  margin: 0 !important;
-
-  transform: none !important;
-
-  z-index: 1000;
-
-  pointer-events: none;
-}
-
-/* =========================================
-   SECTION MAP BADGE
-========================================= */
-
-.manuscript-section-map .section-map-trigger {
-  position: relative !important;
-
-  top: auto !important;
-  right: auto !important;
-
-  pointer-events: auto;
-
-  z-index: 2;
-}
-
-/* =========================================
-   SECTION MAP DROPDOWN
-   OPENS TO THE LEFT
-========================================= */
-
-.manuscript-section-map .section-map-dropdown {
-  position: absolute !important;
-
-  top: 0 !important;
-  right: calc(100% + 12px) !important;
-
-  left: auto !important;
-
-  width: 320px;
-
-  z-index: 1;
-}
-
-/* =========================================
-   OPEN STATE
-========================================= */
-
-.manuscript-section-map.is-open .section-map-dropdown {
-  opacity: 1;
-  visibility: visible;
-
-  transform: translateX(0);
-
-  pointer-events: auto;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 768px) {
-  .manuscript-section-map {
     top: 18px !important;
     right: 18px !important;
   }
@@ -815,7 +663,7 @@ a {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE NAVIGATOR
 ========================================= */
 
 @media (max-width: 480px) {
@@ -830,11 +678,11 @@ a {
 }
 
 /* =========================================
-   ACCESSIBILITY
+   NAVIGATOR ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .manuscript-section-map {
-    transition: none !important;
+  .manuscript-section-map .section-map-dropdown {
+    transition: none;
   }
 }
