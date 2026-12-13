@@ -710,3 +710,131 @@ a {
     transition: none;
   }
 }
+
+
+/* =========================================
+   ARTICLE SECTION NAVIGATOR
+   TOP-RIGHT CORNER OF MANUSCRIPT PAPER
+========================================= */
+
+/* Manuscript paper positioning context */
+
+.manuscript-page {
+  position: relative;
+}
+
+/* Inner paper positioning context */
+
+.manuscript-inner {
+  position: relative;
+}
+
+/* =========================================
+   SECTION MAP POSITION
+========================================= */
+
+.manuscript-section-map {
+  position: absolute !important;
+
+  top: 25px !important;
+  right: 25px !important;
+
+  left: auto !important;
+  bottom: auto !important;
+
+  width: auto !important;
+
+  margin: 0 !important;
+
+  transform: none !important;
+
+  z-index: 1000;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   SECTION MAP BADGE
+========================================= */
+
+.manuscript-section-map .section-map-trigger {
+  position: relative !important;
+
+  top: auto !important;
+  right: auto !important;
+
+  pointer-events: auto;
+
+  z-index: 2;
+}
+
+/* =========================================
+   SECTION MAP DROPDOWN
+   OPENS TO THE LEFT
+========================================= */
+
+.manuscript-section-map .section-map-dropdown {
+  position: absolute !important;
+
+  top: 0 !important;
+  right: calc(100% + 12px) !important;
+
+  left: auto !important;
+
+  width: 320px;
+
+  z-index: 1;
+}
+
+/* =========================================
+   OPEN STATE
+========================================= */
+
+.manuscript-section-map.is-open .section-map-dropdown {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateX(0);
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .manuscript-section-map {
+    top: 18px !important;
+    right: 18px !important;
+  }
+
+  .manuscript-section-map .section-map-dropdown {
+    width: 290px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .manuscript-section-map {
+    top: 12px !important;
+    right: 12px !important;
+  }
+
+  .manuscript-section-map .section-map-dropdown {
+    width: min(260px, calc(100vw - 48px));
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .manuscript-section-map {
+    transition: none !important;
+  }
+}
