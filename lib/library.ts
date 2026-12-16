@@ -1,4 +1,3 @@
-
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -117,6 +116,11 @@ const categoryTranslations: Record<
       description:
         "Explore Sanskrit, archaeology, chronology and ancient Indian civilizations.",
     },
+    jyotisha: {
+      title: "Jyotisha (Vedic Astrology)",
+      description:
+        "Explore Jyotisha, the traditional Indian science of celestial movements, planetary calculations, calendars, nakshatras and astrological interpretation.",
+    },
   },
 
   th: {
@@ -179,6 +183,11 @@ const categoryTranslations: Record<
       title: "ประวัติศาสตร์และอารยธรรม",
       description:
         "สำรวจภาษาสันสกฤต โบราณคดี ลำดับเวลา และอารยธรรมอินเดียโบราณ",
+    },
+    jyotisha: {
+      title: "โหราศาสตร์พระเวท",
+      description:
+        "ศึกษาศาสตร์แห่งโชติษะตามประเพณีอินเดียโบราณ ทั้งการเคลื่อนที่ของวัตถุท้องฟ้า การคำนวณตำแหน่งดาวเคราะห์ ปฏิทิน นักษัตร และการพยากรณ์ทางโหราศาสตร์",
     },
   },
 };
@@ -247,6 +256,11 @@ const categoryDefinitions = [
     slug: "history-civilizations",
     number: "12",
     sanskrit: "इतिहास एवं संस्कृति",
+  },
+  {
+    slug: "jyotisha",
+    number: "13",
+    sanskrit: "ज्योतिष",
   },
 ];
 
