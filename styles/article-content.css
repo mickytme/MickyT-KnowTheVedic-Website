@@ -264,15 +264,24 @@
 
 /* =========================================
    H3 SUBSECTIONS
+   EXTRA-BOLD MANUSCRIPT HEADINGS
 ========================================= */
 
 .article-prose h3 {
   margin: 40px 0 16px;
 
   font-size: 25px;
-  color: #70502f;
+  color: #493020;
+  font-weight: 800;
 
   text-align: left;
+}
+
+/* Keep emphasized text consistent with H3. */
+
+.article-prose h3 strong {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .article-prose h3 + p {
@@ -1245,11 +1254,23 @@
     margin-top: 90px;
   }
 
+  /* =======================================
+     EXTRA-BOLD H3 HEADINGS
+     TABLET AND MOBILE
+  ======================================= */
+
   .article-prose h3 {
     font-size: 22px;
+    font-weight: 800;
+    color: #493020;
 
     margin-top: 34px;
     margin-bottom: 14px;
+  }
+
+  .article-prose h3 strong {
+    color: inherit;
+    font-weight: inherit;
   }
 
   .article-prose h3 + p {
@@ -1445,7 +1466,6 @@
     scroll-behavior: auto;
   }
 }
-
 
 /* =========================================
    DYNAMIC ARTICLE SECTION MAP POSITION
