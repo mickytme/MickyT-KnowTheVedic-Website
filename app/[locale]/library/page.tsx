@@ -47,7 +47,13 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  const metadata = {
+  const metadata: Record<
+    Locale,
+    {
+      title: string;
+      description: string;
+    }
+  > = {
     en: {
       title: "Knowledge Library | Mickyt",
       description:
@@ -68,7 +74,23 @@ export async function generateMetadata({ params }: Props) {
 // LIBRARY TRANSLATIONS
 // ==========================================
 
-const translations = {
+const translations: Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    description: string;
+    sectionEyebrow: string;
+    sectionTitle: string;
+    collection: string;
+    articles: string;
+    explore: string;
+    footer: {
+      tagline: string;
+      copyright: string;
+    };
+  }
+> = {
   en: {
     eyebrow: "THE COLLECTION OF ANCIENT KNOWLEDGE",
 
@@ -122,7 +144,7 @@ const translations = {
 };
 
 // ==========================================
-// HOMEPAGE NAVIGATION TRANSLATIONS
+// NAVIGATION TRANSLATIONS
 // ==========================================
 
 const navigationTranslations: Record<Locale, NavigationLabels> = {
@@ -163,14 +185,10 @@ export default async function LibraryPage({ params }: Props) {
   const currentLocale: Locale = locale;
 
   // ==========================================
-  // NAVIGATION TRANSLATIONS
+  // GET TRANSLATIONS
   // ==========================================
 
   const navigation: NavigationLabels = navigationTranslations[currentLocale];
-
-  // ==========================================
-  // LIBRARY TRANSLATIONS
-  // ==========================================
 
   const t = translations[currentLocale];
 
