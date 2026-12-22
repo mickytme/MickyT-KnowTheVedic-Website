@@ -1,5 +1,6 @@
 import LanguageSwitcher from "../../../components/LanguageSwitcher";
 import MobileNavigation from "../../../components/MobileNavigation";
+import CurrentYear from "../../../components/CurrentYear";
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -388,8 +389,7 @@ export default async function LibraryPage({ params }: Props) {
           {/* COPYRIGHT */}
 
           <p className="text-xs text-[#82715c]">
-            © {new Date().getFullYear()} Mickyt – Know the Vedic.{" "}
-            {t.footer.copyright}
+            © <CurrentYear /> Mickyt – Know the Vedic. {t.footer.copyright}
           </p>
         </div>
       </footer>
