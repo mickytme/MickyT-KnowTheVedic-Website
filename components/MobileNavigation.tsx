@@ -13,7 +13,7 @@ type NavigationLabels = {
   philosophy: string;
   sciences: string;
   about: string;
-  explore: string;
+  explore?: string;
 };
 
 // ==========================================
@@ -32,13 +32,16 @@ type Props = {
 export default function MobileNavigation({ locale, navigation }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
-  // ==========================================
-  // CLOSE MENU
-  // ==========================================
-
   const closeMenu = () => {
     setIsOpen(false);
   };
+
+  // ==========================================
+  // EXPLORE TRANSLATION FALLBACK
+  // ==========================================
+
+  const exploreLabel =
+    navigation.explore ?? (locale === "th" ? "สำรวจ" : "Explore");
 
   // ==========================================
   // RENDER
@@ -46,9 +49,7 @@ export default function MobileNavigation({ locale, navigation }: Props) {
 
   return (
     <div className="mobile-navigation lg:hidden">
-      {/* ========================================
-          HAMBURGER BUTTON
-      ======================================== */}
+      {/* HAMBURGER BUTTON */}
 
       <button
         type="button"
@@ -65,9 +66,7 @@ export default function MobileNavigation({ locale, navigation }: Props) {
         <span className={`menu-line line-three ${isOpen ? "active" : ""}`} />
       </button>
 
-      {/* ========================================
-          MOBILE MENU
-      ======================================== */}
+      {/* MOBILE MENU */}
 
       {isOpen && (
         <nav
@@ -104,7 +103,7 @@ export default function MobileNavigation({ locale, navigation }: Props) {
             className="mobile-explore-link"
             onClick={closeMenu}
           >
-            {navigation.explore}
+            {exploreLabel}
           </Link>
         </nav>
       )}
