@@ -13,7 +13,7 @@ type NavigationLabels = {
   philosophy: string;
   sciences: string;
   about: string;
-  explore?: string;
+  explore: string;
 };
 
 // ==========================================
@@ -35,13 +35,6 @@ export default function MobileNavigation({ locale, navigation }: Props) {
   const closeMenu = () => {
     setIsOpen(false);
   };
-
-  // ==========================================
-  // EXPLORE TRANSLATION FALLBACK
-  // ==========================================
-
-  const exploreLabel =
-    navigation.explore ?? (locale === "th" ? "สำรวจ" : "Explore");
 
   // ==========================================
   // RENDER
@@ -103,7 +96,7 @@ export default function MobileNavigation({ locale, navigation }: Props) {
             className="mobile-explore-link"
             onClick={closeMenu}
           >
-            {exploreLabel}
+            {navigation.explore}
           </Link>
         </nav>
       )}

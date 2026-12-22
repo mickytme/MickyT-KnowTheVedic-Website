@@ -93,51 +93,33 @@ const translations: Record<
 > = {
   en: {
     eyebrow: "THE COLLECTION OF ANCIENT KNOWLEDGE",
-
     title: "Knowledge Library",
-
     description:
       "Explore the scriptures, philosophies, literature and knowledge systems of ancient India through an organized educational encyclopedia.",
-
     sectionEyebrow: "EXPLORE THE COLLECTIONS",
-
     sectionTitle: "The Knowledge Collections",
-
     collection: "collections",
-
     articles: "articles",
-
     explore: "Explore →",
-
     footer: {
       tagline:
         "Exploring the wisdom, philosophy and knowledge of the Vedic tradition.",
-
       copyright: "All knowledge, preserved through time.",
     },
   },
 
   th: {
     eyebrow: "แหล่งรวบรวมองค์ความรู้โบราณ",
-
     title: "คลังความรู้",
-
     description:
       "สำรวจคัมภีร์ ปรัชญา วรรณกรรม และระบบองค์ความรู้ของอินเดียโบราณ ผ่านสารานุกรมเพื่อการเรียนรู้ที่จัดหมวดหมู่อย่างเป็นระบบ",
-
     sectionEyebrow: "สำรวจหมวดหมู่ความรู้",
-
     sectionTitle: "หมวดหมู่องค์ความรู้",
-
     collection: "หมวดหมู่",
-
     articles: "บทความ",
-
     explore: "สำรวจ →",
-
     footer: {
       tagline: "สำรวจภูมิปัญญา ปรัชญา และองค์ความรู้แห่งประเพณีพระเวท",
-
       copyright: "สืบสานองค์ความรู้จากอดีตกาลสู่ปัจจุบัน",
     },
   },
@@ -188,8 +170,7 @@ export default async function LibraryPage({ params }: Props) {
   // GET TRANSLATIONS
   // ==========================================
 
-  const navigation: NavigationLabels = navigationTranslations[currentLocale];
-
+  const navigation = navigationTranslations[currentLocale];
   const t = translations[currentLocale];
 
   // ==========================================
