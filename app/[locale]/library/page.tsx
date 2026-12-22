@@ -12,7 +12,20 @@ import {
 } from "@/lib/library";
 
 // ==========================================
-// METADATA
+// NAVIGATION TYPE
+// ==========================================
+
+type NavigationLabels = {
+  home: string;
+  library: string;
+  philosophy: string;
+  sciences: string;
+  about: string;
+  explore: string;
+};
+
+// ==========================================
+// PAGE PROPS
 // ==========================================
 
 type Props = {
@@ -20,6 +33,10 @@ type Props = {
     locale: string;
   }>;
 };
+
+// ==========================================
+// METADATA
+// ==========================================
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -105,13 +122,39 @@ const translations = {
 };
 
 // ==========================================
+// HOMEPAGE NAVIGATION TRANSLATIONS
+// ==========================================
+
+const navigationTranslations: Record<Locale, NavigationLabels> = {
+  en: {
+    home: "Home",
+    library: "Library",
+    philosophy: "Philosophy",
+    sciences: "Sciences",
+    about: "About",
+    explore: "Explore",
+  },
+
+  th: {
+    home: "หน้าหลัก",
+    library: "คลังความรู้",
+    philosophy: "ปรัชญา",
+    sciences: "วิทยาศาสตร์",
+    about: "เกี่ยวกับเรา",
+    explore: "สำรวจ",
+  },
+};
+
+// ==========================================
 // LIBRARY PAGE
 // ==========================================
 
 export default async function LibraryPage({ params }: Props) {
   const { locale } = await params;
 
-  // Validate locale
+  // ==========================================
+  // VALIDATE LOCALE
+  // ==========================================
 
   if (!isValidLocale(locale)) {
     notFound();
@@ -120,30 +163,10 @@ export default async function LibraryPage({ params }: Props) {
   const currentLocale: Locale = locale;
 
   // ==========================================
-  // HOMEPAGE NAVIGATION TRANSLATIONS
+  // NAVIGATION TRANSLATIONS
   // ==========================================
 
-  const navigationTranslations = {
-    en: {
-      home: "Home",
-      library: "Library",
-      philosophy: "Philosophy",
-      sciences: "Sciences",
-      about: "About",
-      explore: "Explore",
-    },
-
-    th: {
-      home: "หน้าหลัก",
-      library: "คลังความรู้",
-      philosophy: "ปรัชญา",
-      sciences: "วิทยาศาสตร์",
-      about: "เกี่ยวกับเรา",
-      explore: "สำรวจ",
-    },
-  };
-
-  const navigation = navigationTranslations[currentLocale];
+  const navigation: NavigationLabels = navigationTranslations[currentLocale];
 
   // ==========================================
   // LIBRARY TRANSLATIONS
