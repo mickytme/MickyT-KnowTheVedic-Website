@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mickyt-knowthevedic.com"),
 
   title: {
-    default: "Mickyt – Know the Vedic",
+    default: "Micky T – Know the Vedic",
     template: "%s | Mickyt – Know the Vedic",
   },
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "Explore ancient Indian knowledge, the Vedas, Upanishads, philosophy, cosmology and Vedic traditions.",
 
   openGraph: {
-    title: "Mickyt – Know the Vedic",
+    title: "Micky T – Know the Vedic",
     description: "An Eternal Journey into Ancient Knowledge.",
     type: "website",
     url: "https://mickyt-knowthevedic.com",
